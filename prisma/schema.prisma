@@ -1,0 +1,120 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  STORE
+  CONSIGNOR
+  CUSTOMER
+  ADMIN
+}
+
+enum ConsignorStatus {
+  PENDING
+  ACCEPTED
+}
+
+enum ProductStatus {
+  AVAILABLE
+  PENDING
+  SOLD
+  SETTLED
+}
+
+enum CommissionType {
+  PERCENTAGE
+  FIXED_AMOUNT
+}
+
+enum OrderStatus {
+  PENDING
+  VERIFIED_PAID
+  REJECTED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(CUSTOMER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  stores           Store[]
+  consignments     StoreConsignor[]
+  products         Product[]
+  orders           Order[]
+}
+
+model Store {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  ownerId   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  owner      User             @relation(fields: [ownerId], references: [id])
+  consignors StoreConsignor[]
+  products   Product[]
+  orders     Order[]
+}
+
+model StoreConsignor {
+  id               String          @id @default(cuid())
+  storeId          String
+  consignorId      String
+  inviteToken      String?         @unique
+  customCommission Float?
+  status           ConsignorStatus @default(ACCEPTED)
+  createdAt        DateTime        @default(now())
+
+  store     Store @relation(fields: [storeId], references: [id])
+  consignor User  @relation(fields: [consignorId], references: [id])
+
+  @@unique([storeId, consignorId])
+}
+
+model Product {
+  id             String         @id @default(cuid())
+  storeId        String
+  consignorId    String
+  orderId        String?
+  name           String
+  description    String?
+  price          Float
+  imageUrl       String?
+  status         ProductStatus  @default(AVAILABLE)
+  commissionType CommissionType @default(PERCENTAGE)
+  commissionRate Float          @default(15)
+  storeProfit    Float          @default(0)
+  consignorAmount Float         @default(0)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  store     Store  @relation(fields: [storeId], references: [id])
+  consignor User   @relation(fields: [consignorId], references: [id])
+  order     Order? @relation(fields: [orderId], references: [id])
+}
+
+model Order {
+  id           String      @id @default(cuid())
+  storeId      String
+  customerId   String
+  totalAmount  Float
+  status       OrderStatus @default(PENDING)
+  slipUrl      String?
+  slipVerified Boolean     @default(false)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  store    Store     @relation(fields: [storeId], references: [id])
+  customer User      @relation(fields: [customerId], references: [id])
+  products Product[]
+}
