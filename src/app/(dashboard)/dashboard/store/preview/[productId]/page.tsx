@@ -83,9 +83,6 @@ export default async function ProductDetailPreview({ params }: { params: Promise
 
               {/* Title & LazMall Badge */}
               <h1 className="text-xl md:text-2xl font-medium text-white leading-snug pr-12">
-                <span className="inline-block bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-sm mr-2 align-middle">
-                  LazMall
-                </span>
                 {product.name}
               </h1>
 
@@ -143,7 +140,7 @@ export default async function ProductDetailPreview({ params }: { params: Promise
                 </div>
               </div>
 
-              {/* Return & Warranty */}
+              {/* Return & Warranty
               <div className="flex flex-col md:flex-row py-4 border-b border-[#333] gap-4">
                 <div className="w-24 text-sm text-[#888]">Return & Warranty:</div>
                 <div className="flex-1 flex flex-col gap-2">
@@ -153,7 +150,7 @@ export default async function ProductDetailPreview({ params }: { params: Promise
                     <span className="text-[#0099ff] cursor-pointer ml-auto">&gt;</span>
                   </div>
                 </div>
-              </div>
+              </div> */}
 
               {/* Variations (Mock) */}
               <div className="flex flex-col md:flex-row py-4 gap-4 mt-2">

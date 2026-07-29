@@ -76,7 +76,7 @@ export default function LoginPage() {
             disabled={loading}
             className="w-full bg-gray-900 hover:bg-gray-800 text-white font-medium py-2.5 rounded-lg text-sm transition disabled:opacity-50 mt-2"
           >
-            {loading ? "กำลังตรวจสอบข้อมูล..." : "เข้าสู่ระบบ (FR-02)"}
+            {loading ? "กำลังตรวจสอบข้อมูล..." : "เข้าสู่ระบบ"}
           </button>
         </form>
 

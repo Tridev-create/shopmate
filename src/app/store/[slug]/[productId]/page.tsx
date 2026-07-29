@@ -2,6 +2,8 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Star, MapPin, Truck, ShieldCheck, Share2, Heart, Minus, Plus, QrCode } from "lucide-react";
+import CartIcon from "../CartIcon";
+import AddToCartClient from "../AddToCartClient";
 
 export default async function PublicProductDetail({ params }: { params: Promise<{ slug: string; productId: string }> }) {
   const { slug, productId } = await params;
@@ -40,7 +42,7 @@ export default async function PublicProductDetail({ params }: { params: Promise<
             {product.store.name}
           </div>
           <div className="w-24 flex justify-end">
-            {/* Search/Cart icons mock could go here */}
+            <CartIcon slug={slug} />
           </div>
         </div>
       </div>
@@ -85,11 +87,8 @@ export default async function PublicProductDetail({ params }: { params: Promise<
                 <span className="text-[10px]">App</span>
               </div>
 
-              {/* Title & LazMall Badge */}
+              {/* Title */}
               <h1 className="text-xl md:text-2xl font-medium text-white leading-snug pr-12">
-                <span className="inline-block bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-sm mr-2 align-middle">
-                  LazMall
-                </span>
                 {product.name}
               </h1>
 
@@ -147,17 +146,7 @@ export default async function PublicProductDetail({ params }: { params: Promise<
                 </div>
               </div>
 
-              {/* Return & Warranty */}
-              <div className="flex flex-col md:flex-row py-4 border-b border-[#333] gap-4">
-                <div className="w-24 text-sm text-[#888]">Return & Warranty:</div>
-                <div className="flex-1 flex flex-col gap-2">
-                  <div className="flex items-center gap-2 text-sm text-[#ccc]">
-                    <ShieldCheck size={18} className="text-[#0099ff]" />
-                    <span>100% Authentic · Change of Mind · 30 Days Free Return · Warranty not available</span>
-                    <span className="text-[#0099ff] cursor-pointer ml-auto">&gt;</span>
-                  </div>
-                </div>
-              </div>
+
 
               {/* Variations (Mock) */}
               <div className="flex flex-col md:flex-row py-4 gap-4 mt-2">
@@ -181,37 +170,15 @@ export default async function PublicProductDetail({ params }: { params: Promise<
                 </div>
               </div>
 
-              {/* Quantity */}
-              <div className="flex flex-col md:flex-row pb-6 gap-4 items-center">
-                <div className="w-24 text-sm text-[#888]">Quantity:</div>
-                <div className="flex items-center bg-[#1a1a1a] border border-[#444] rounded-sm">
-                  <button className="w-8 h-8 flex items-center justify-center text-[#888] hover:bg-[#333] transition-colors"><Minus size={14} /></button>
-                  <div className="w-12 h-8 flex items-center justify-center text-white text-sm border-x border-[#444]">1</div>
-                  <button className="w-8 h-8 flex items-center justify-center text-[#888] hover:bg-[#333] transition-colors"><Plus size={14} /></button>
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex items-center gap-4 mt-auto pt-4">
-                <button className="flex-1 py-3.5 border-2 border-[#ff0055] text-[#ff0055] font-semibold text-lg rounded-sm hover:bg-[#ff0055]/10 transition-colors">
-                  Buy Now
-                </button>
-                <button className="flex-1 py-3.5 bg-gradient-to-r from-[#ff0055] to-[#ff0088] text-white font-semibold text-lg rounded-sm shadow-lg shadow-[#ff0055]/20 hover:opacity-90 transition-opacity">
-                  Add to Cart
-                </button>
-
-                {/* Share / Like (Mock) */}
-                <div className="flex gap-4 ml-4">
-                  <div className="flex flex-col items-center gap-1 cursor-pointer text-[#888] hover:text-[#0099ff] transition-colors">
-                    <Share2 size={20} />
-                    <span className="text-[10px]">Share</span>
-                  </div>
-                  <div className="flex flex-col items-center gap-1 cursor-pointer text-[#888] hover:text-[#ff0055] transition-colors">
-                    <Heart size={20} />
-                    <span className="text-[10px]">Like</span>
-                  </div>
-                </div>
-              </div>
+              <AddToCartClient 
+                product={{
+                  id: product.id,
+                  name: product.name,
+                  price: product.price,
+                  imageUrl: product.imageUrl
+                }}
+                slug={slug}
+              />
 
             </div>
           </div>

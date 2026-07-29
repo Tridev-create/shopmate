@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { Star } from "lucide-react";
 import { notFound } from "next/navigation";
+import CartIcon from "./CartIcon";
 
 export default async function PublicStorefront({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -32,7 +33,10 @@ export default async function PublicStorefront({ params }: { params: Promise<{ s
             </span>
             {store.name}
           </div>
-          <div className="text-sm text-slate-400">Official Store</div>
+          <div className="flex items-center gap-4">
+            <div className="text-sm text-slate-400">Official Store</div>
+            <CartIcon slug={slug} />
+          </div>
         </div>
       </div>
 

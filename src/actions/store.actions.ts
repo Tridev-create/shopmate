@@ -113,3 +113,34 @@ export async function deleteProduct(productId: string) {
   revalidatePath("/dashboard/store");
   revalidatePath("/dashboard/store/preview");
 }
+
+// อัปเดตข้อมูลสินค้า (Edit Product)
+export async function updateProductDetails(productId: string, data: { name: string, price: number }) {
+  const product = await prisma.product.findUnique({ where: { id: productId } });
+  if (!product) throw new Error("Product not found");
+
+  let storeProfit = 0;
+  let consignorAmount = 0;
+  
+  if (product.commissionType === "PERCENTAGE") {
+    storeProfit = (data.price * product.commissionRate) / 100;
+  } else {
+    storeProfit = product.commissionRate;
+  }
+  
+  consignorAmount = data.price - storeProfit;
+  if (consignorAmount < 0) consignorAmount = 0;
+
+  await prisma.product.update({
+    where: { id: productId },
+    data: {
+      name: data.name,
+      price: data.price,
+      storeProfit,
+      consignorAmount,
+    },
+  });
+
+  revalidatePath("/dashboard/store");
+  revalidatePath("/dashboard/store/preview");
+}

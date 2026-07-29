@@ -1,16 +1,39 @@
 "use client";
 
 import { useState } from "react";
-import { Users, Clock, BadgeCheck, ImageIcon, X } from "lucide-react";
-import Image from "next/image";
+import { Users, Clock, BadgeCheck, ImageIcon, X, Edit, Save } from "lucide-react";
+import { updateProductDetails } from "@/actions/store.actions";
 
 export default function ProductRowClient({ item, actionButton }: { item: any, actionButton: React.ReactNode }) {
   const [showImage, setShowImage] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  
+  const [editName, setEditName] = useState(item.name);
+  const [editPrice, setEditPrice] = useState(item.price);
+  const [isSaving, setIsSaving] = useState(false);
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    try {
+      setIsSaving(true);
+      await updateProductDetails(item.id, {
+        name: editName,
+        price: Number(editPrice),
+      });
+      setIsEditing(false);
+    } catch (error) {
+      console.error("Failed to update product:", error);
+      alert("Error updating product");
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   return (
     <>
       <tr 
-        onClick={() => setShowImage(true)}
+        onClick={() => !isEditing && setShowImage(true)}
         className="hover:bg-slate-50/80 transition-colors group cursor-pointer"
       >
         <td className="px-6 py-4">
@@ -53,13 +76,86 @@ export default function ProductRowClient({ item, actionButton }: { item: any, ac
              "Available"}
           </span>
         </td>
-        <td className="px-6 py-4 text-right" onClick={(e) => e.stopPropagation()}>
+        <td className="px-6 py-4 text-right flex justify-end gap-2" onClick={(e) => e.stopPropagation()}>
+          <button 
+            onClick={() => setIsEditing(true)}
+            className="p-1.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+            title="Edit Product"
+          >
+            <Edit size={16} />
+          </button>
           {actionButton}
         </td>
       </tr>
 
+      {/* Edit Modal */}
+      {isEditing && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={() => setIsEditing(false)}>
+          <div className="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <div className="flex justify-between items-center p-4 border-b">
+              <h3 className="font-semibold text-slate-800 flex items-center gap-2">
+                <Edit size={18} className="text-indigo-600" />
+                Edit Product
+              </h3>
+              <button onClick={() => setIsEditing(false)} className="text-slate-400 hover:text-slate-700 p-1">
+                <X size={20} />
+              </button>
+            </div>
+            
+            <form onSubmit={handleSave} className="p-6 space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Product Name</label>
+                <input 
+                  type="text"
+                  value={editName}
+                  onChange={(e) => setEditName(e.target.value)}
+                  className="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Selling Price (฿)</label>
+                <input 
+                  type="number"
+                  value={editPrice}
+                  onChange={(e) => setEditPrice(e.target.value)}
+                  className="w-full border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  required
+                  min="0"
+                />
+                <p className="text-xs text-slate-500 mt-2">
+                  Note: Profit shares will be automatically recalculated based on the agreed commission rate.
+                </p>
+              </div>
+              
+              <div className="flex gap-3 pt-4 border-t border-slate-100">
+                <button 
+                  type="button" 
+                  onClick={() => setIsEditing(false)}
+                  className="flex-1 py-2 text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm font-medium transition-colors"
+                >
+                  Cancel
+                </button>
+                <button 
+                  type="submit"
+                  disabled={isSaving}
+                  className="flex-1 py-2 text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg text-sm font-medium transition-colors flex justify-center items-center gap-2 disabled:opacity-70"
+                >
+                  {isSaving ? "Saving..." : (
+                    <>
+                      <Save size={16} />
+                      Save Changes
+                    </>
+                  )}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
       {/* Image Modal */}
-      {showImage && (
+      {showImage && !isEditing && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={() => setShowImage(false)}>
           <div className="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="flex justify-between items-center p-4 border-b">

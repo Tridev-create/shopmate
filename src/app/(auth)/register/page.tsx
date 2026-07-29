@@ -76,7 +76,7 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">ประเภทบัญชีของคุณ (FR-01)</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">ประเภทบัญชีของคุณ</label>
             <select
               name="role"
               required
