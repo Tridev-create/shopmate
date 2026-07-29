@@ -18,6 +18,11 @@ export default async function PublicStorefront({ params }: { params: Promise<{ s
     },
   });
 
+
+
+  // {store.name}
+
+
   if (!store) return notFound();
 
   const products = store.products || [];
@@ -31,7 +36,9 @@ export default async function PublicStorefront({ params }: { params: Promise<{ s
             <span className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#ff0055] to-orange-500 flex items-center justify-center text-white text-sm">
               {}
             </span>
-            {store.name}
+
+            {'Audy Store'}
+
           </div>
           <div className="flex items-center gap-4">
             <div className="text-sm text-slate-400">Official Store</div>

@@ -28,7 +28,7 @@ export default async function StorefrontPreview() {
             <ArrowLeft size={18} /> Back to Dashboard
           </Link>
           <div className="text-xl font-bold tracking-tight">
-            {store?.name || "Storefront Preview"}
+            {/* {store?.name || "Storefront Preview"} */}
           </div>
           <div className="w-24"></div> {/* Spacer for centering */}
         </div>

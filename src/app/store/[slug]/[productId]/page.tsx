@@ -37,9 +37,9 @@ export default async function PublicProductDetail({ params }: { params: Promise<
           </Link>
           <div className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
             <span className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#ff0055] to-orange-500 flex items-center justify-center text-white text-sm">
-              {product.store.name.charAt(0)}
+              {/* {product.store.name.charAt(0)} */}
             </span>
-            {product.store.name}
+            {'Audy Store'}
           </div>
           <div className="w-24 flex justify-end">
             <CartIcon slug={slug} />

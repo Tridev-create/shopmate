@@ -11,11 +11,6 @@ import {
 
 export default async function ConsignorDashboard() {
   const consignments = await prisma.product.findMany({
-    where: {
-      status: {
-        in: ["SOLD", "SETTLED"]
-      }
-    },
     include: { store: true },
     orderBy: { id: "desc" },
     take: 50,

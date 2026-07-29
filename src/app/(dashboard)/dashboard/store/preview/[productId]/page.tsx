@@ -33,7 +33,7 @@ export default async function ProductDetailPreview({ params }: { params: Promise
             <ArrowLeft size={18} /> Back to Storefront
           </Link>
           <div className="text-xl font-bold tracking-tight text-white">
-            {product.store.name}
+            {/* {product.store.name} */}
           </div>
           <div className="w-24 flex justify-end">
             {/* Search/Cart icons mock could go here */}
