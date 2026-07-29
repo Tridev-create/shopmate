@@ -29,7 +29,7 @@ export default async function PublicStorefront({ params }: { params: Promise<{ s
         <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
             <span className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#ff0055] to-orange-500 flex items-center justify-center text-white text-sm">
-              {store.name.charAt(0)}
+              {}
             </span>
             {store.name}
           </div>

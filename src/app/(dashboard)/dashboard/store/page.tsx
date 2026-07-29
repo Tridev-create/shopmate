@@ -34,13 +34,13 @@ export default async function StoreDashboard() {
     <div className="max-w-6xl mx-auto p-4 md:p-8 min-h-screen">
       
       {/* Header Section */}
-      <div className="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Store Dashboard: {store.name}
+          <h1 className="text-2xl font-bold tracking-tight text-slate-800 flex items-center gap-2">
+            Hi, Welcome back <span className="text-xl">👋</span>
           </h1>
-          <p className="text-slate-500 mt-2 flex items-center gap-2">
-            Manage your consigned items, sales, and revenue shares here.
+          <p className="text-slate-500 mt-1 text-sm">
+            {store.name} Dashboard - Manage your consigned items and revenue
           </p>
         </div>
         
@@ -49,7 +49,7 @@ export default async function StoreDashboard() {
           <ShareStoreButton storeSlug={store.slug} />
           <Link 
             href="/dashboard/store/add" 
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-xl transition-colors shadow-sm shadow-indigo-200"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0052FF] hover:bg-[#0040cc] text-white text-sm font-medium rounded-xl transition-colors shadow-sm"
           >
             <Plus size={18} strokeWidth={2.5} />
             Upload Product
@@ -58,55 +58,166 @@ export default async function StoreDashboard() {
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        {/* Card 1: Total Revenue */}
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition-shadow relative overflow-hidden group">
-          <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-blue-50 rounded-full blur-xl group-hover:bg-blue-100 transition-colors"></div>
-          <div className="flex items-center gap-4 mb-4 relative z-10">
-            <div className="p-3 bg-blue-100 text-blue-600 rounded-xl">
-              <CircleDollarSign size={24} strokeWidth={2.5} />
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        
+        {/* Card 1: Total Revenue (Blue) */}
+        <div className="bg-gradient-to-br from-[#E8F0FF] to-[#F5F8FF] rounded-2xl p-5 shadow-sm border border-blue-50 relative overflow-hidden flex flex-col justify-between h-36">
+          <div className="flex justify-between items-start">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-400 to-blue-300 shadow-inner flex items-center justify-center text-white">
+              <CircleDollarSign size={20} />
             </div>
-            <div>
-              <h2 className="text-sm font-medium text-slate-500">Total Sales Revenue</h2>
+            <div className="text-xs font-semibold text-blue-600 bg-white/60 px-2 py-1 rounded-md flex items-center gap-1">
+              <span className="text-[10px]">↗</span> +12.5%
             </div>
           </div>
-          <p className="text-4xl font-extrabold text-slate-800 relative z-10">
-            <span className="text-2xl mr-1">฿</span>
-            {totalRevenue.toLocaleString()}
-          </p>
+          <div className="mt-4 flex justify-between items-end">
+            <div>
+              <p className="text-slate-500 text-sm font-medium mb-1">Total Revenue</p>
+              <p className="text-2xl font-bold text-slate-800">฿{totalRevenue.toLocaleString()}</p>
+            </div>
+            {/* Sparkline Mock */}
+            <svg width="60" height="30" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
+              <path d="M0 25L10 15L20 20L30 5L40 10L50 0L60 15" stroke="#0052FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
         </div>
 
-        {/* Card 2: Store Profit */}
-        <div className="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-6 shadow-sm border border-emerald-100 hover:shadow-md transition-shadow relative overflow-hidden group">
-          <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-emerald-200/50 rounded-full blur-xl group-hover:bg-emerald-300/40 transition-colors"></div>
-          <div className="flex items-center gap-4 mb-4 relative z-10">
-            <div className="p-3 bg-emerald-100 text-emerald-600 rounded-xl shadow-sm">
-              <Wallet size={24} strokeWidth={2.5} />
+        {/* Card 2: Store Profit (Purple) */}
+        <div className="bg-gradient-to-br from-[#F5EEFF] to-[#FAF5FF] rounded-2xl p-5 shadow-sm border border-purple-50 relative overflow-hidden flex flex-col justify-between h-36">
+          <div className="flex justify-between items-start">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-500 to-purple-400 shadow-inner flex items-center justify-center text-white">
+              <Wallet size={20} />
             </div>
-            <div>
-              <h2 className="text-sm font-medium text-emerald-700">Net Profit (Store Share)</h2>
+            <div className="text-xs font-semibold text-purple-600 bg-white/60 px-2 py-1 rounded-md flex items-center gap-1">
+              <span className="text-[10px]">↗</span> +8.2%
             </div>
           </div>
-          <p className="text-4xl font-extrabold text-emerald-600 relative z-10">
-            <span className="text-2xl mr-1">฿</span>
-            {totalStoreProfit.toLocaleString()}
-          </p>
+          <div className="mt-4 flex justify-between items-end">
+            <div>
+              <p className="text-slate-500 text-sm font-medium mb-1">Net Profit</p>
+              <p className="text-2xl font-bold text-slate-800">฿{totalStoreProfit.toLocaleString()}</p>
+            </div>
+            <svg width="60" height="30" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
+              <path d="M0 15L15 25L30 5L45 20L60 0" stroke="#9333EA" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
         </div>
 
-        {/* Card 3: Pending Payout to Consignors */}
-        <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-6 shadow-sm border border-amber-100 hover:shadow-md transition-shadow relative overflow-hidden group">
-          <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-amber-200/50 rounded-full blur-xl group-hover:bg-amber-300/40 transition-colors"></div>
-          <div className="flex items-center gap-4 mb-4 relative z-10">
-            <div className="p-3 bg-amber-100 text-amber-600 rounded-xl shadow-sm">
-              <Users size={24} strokeWidth={2.5} />
+        {/* Card 3: Sold Items (Yellow) */}
+        <div className="bg-gradient-to-br from-[#FFF8E6] to-[#FFFCF5] rounded-2xl p-5 shadow-sm border border-amber-50 relative overflow-hidden flex flex-col justify-between h-36">
+          <div className="flex justify-between items-start">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-400 to-amber-300 shadow-inner flex items-center justify-center text-white">
+              <Users size={20} />
             </div>
-            <div>
-              <h2 className="text-sm font-medium text-amber-700">Sold Items (Pending Payout)</h2>
+            <div className="text-xs font-semibold text-amber-600 bg-white/60 px-2 py-1 rounded-md flex items-center gap-1">
+              <span className="text-[10px]">↗</span> +3.1%
             </div>
           </div>
-          <p className="text-4xl font-extrabold text-amber-600 relative z-10">
-            {store.products.filter((p) => p.status === "SOLD").length} <span className="text-lg font-medium text-amber-600/80">items</span>
-          </p>
+          <div className="mt-4 flex justify-between items-end">
+            <div>
+              <p className="text-slate-500 text-sm font-medium mb-1">Sold Items</p>
+              <p className="text-2xl font-bold text-slate-800">{store.products.filter((p) => p.status === "SOLD" || p.status === "SETTLED").length}</p>
+            </div>
+            <svg width="60" height="30" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
+              <path d="M0 10L10 20L25 15L40 25L60 5" stroke="#D97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        {/* Card 4: Total Products (Red/Pink) */}
+        <div className="bg-gradient-to-br from-[#FFEBE6] to-[#FFF5F2] rounded-2xl p-5 shadow-sm border border-rose-50 relative overflow-hidden flex flex-col justify-between h-36">
+          <div className="flex justify-between items-start">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-rose-500 to-rose-400 shadow-inner flex items-center justify-center text-white">
+              <PackageSearch size={20} />
+            </div>
+            <div className="text-xs font-semibold text-rose-600 bg-white/60 px-2 py-1 rounded-md flex items-center gap-1">
+              <span className="text-[10px]">↗</span> +5.4%
+            </div>
+          </div>
+          <div className="mt-4 flex justify-between items-end">
+            <div>
+              <p className="text-slate-500 text-sm font-medium mb-1">Total Products</p>
+              <p className="text-2xl font-bold text-slate-800">{store.products.length}</p>
+            </div>
+            <svg width="60" height="30" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
+              <path d="M0 20L15 5L30 15L45 0L60 10" stroke="#E11D48" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Charts Section (Mock UI) */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        
+        {/* Pie Chart Mock */}
+        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
+          <h3 className="font-semibold text-slate-800 mb-6">Sales by Category</h3>
+          <div className="flex-1 flex items-center justify-center relative min-h-[200px]">
+            {/* SVG Pie Chart Mock */}
+            <svg width="180" height="180" viewBox="0 0 100 100" className="transform -rotate-90">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#0052FF" strokeWidth="20" strokeDasharray="100 151" strokeDashoffset="0"></circle>
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#F59E0B" strokeWidth="20" strokeDasharray="60 191" strokeDashoffset="-100"></circle>
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#9333EA" strokeWidth="20" strokeDasharray="40 211" strokeDashoffset="-160"></circle>
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#E11D48" strokeWidth="20" strokeDasharray="25 226" strokeDashoffset="-200"></circle>
+            </svg>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="text-lg font-bold text-slate-700">100%</span>
+            </div>
+          </div>
+          <div className="flex justify-center gap-4 mt-6 text-xs text-slate-500">
+            <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-[#0052FF]"></div>Clothing</div>
+            <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-[#F59E0B]"></div>Accessories</div>
+            <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-[#9333EA]"></div>Shoes</div>
+          </div>
+        </div>
+
+        {/* Bar Chart Mock */}
+        <div className="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
+          <div className="flex justify-between items-center mb-6">
+            <div>
+              <h3 className="font-semibold text-slate-800">Revenue Overview</h3>
+              <p className="text-xs text-slate-500 mt-1">(+43%) than last year</p>
+            </div>
+            <div className="flex gap-4 text-xs text-slate-500">
+              <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-[#0052FF]"></div>Store Share</div>
+              <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-[#93C5FD]"></div>Consignor Payout</div>
+            </div>
+          </div>
+          
+          <div className="flex-1 flex items-end gap-2 md:gap-4 lg:gap-6 mt-4 relative h-[200px] border-b border-slate-100 pb-2">
+            {/* Y-Axis labels */}
+            <div className="absolute left-0 top-0 bottom-2 flex flex-col justify-between text-[10px] text-slate-400 pointer-events-none">
+              <span>100k</span>
+              <span>80k</span>
+              <span>60k</span>
+              <span>40k</span>
+              <span>20k</span>
+              <span>0</span>
+            </div>
+
+            {/* Bars */}
+            <div className="w-full flex justify-between items-end pl-8">
+              {[
+                { h1: "40%", h2: "50%", label: "Jan" },
+                { h1: "30%", h2: "65%", label: "Feb" },
+                { h1: "20%", h2: "45%", label: "Mar" },
+                { h1: "35%", h2: "65%", label: "Apr" },
+                { h1: "65%", h2: "35%", label: "May" },
+                { h1: "65%", h2: "35%", label: "Jun" },
+                { h1: "35%", h2: "20%", label: "Jul" },
+                { h1: "20%", h2: "65%", label: "Aug" },
+                { h1: "55%", h2: "25%", label: "Sep" }
+              ].map((month, i) => (
+                <div key={i} className="flex flex-col items-center gap-2 w-[8%] group cursor-pointer">
+                  <div className="flex gap-1 w-full items-end justify-center h-[180px]">
+                    <div className="w-[45%] bg-[#0052FF] rounded-t-sm transition-all group-hover:opacity-80" style={{ height: month.h1 }}></div>
+                    <div className="w-[45%] bg-[#93C5FD] rounded-t-sm transition-all group-hover:opacity-80" style={{ height: month.h2 }}></div>
+                  </div>
+                  <span className="text-[10px] text-slate-500">{month.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Trash2, Minus, Plus } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import CartIcon from "../CartIcon";
+import { checkoutCart } from "@/actions/store.actions";
 
 interface CartItem {
   id: string;
@@ -21,6 +22,7 @@ export default function CartPage() {
   
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
 
   useEffect(() => {
     loadCart();
@@ -53,6 +55,28 @@ export default function CartPage() {
   const removeItem = (id: string) => {
     const newItems = cartItems.filter(item => item.id !== id);
     saveCart(newItems);
+  };
+
+  const handleCheckout = async () => {
+    if (cartItems.length === 0) return;
+    setIsCheckingOut(true);
+    try {
+      const productIds = cartItems.map(item => item.id);
+      
+      // Update DB to mark products as SOLD
+      await checkoutCart(productIds);
+      
+      // Clear Cart
+      saveCart([]);
+      
+      alert("✅ Payment successful! Products have been ordered.");
+      router.push(`/store/${slug}`);
+    } catch (e) {
+      console.error("Checkout failed", e);
+      alert("Checkout failed. Please try again.");
+    } finally {
+      setIsCheckingOut(false);
+    }
   };
 
   const totalAmount = cartItems.reduce((total, item) => total + (item.price * item.quantity), 0);
@@ -170,10 +194,11 @@ export default function CartPage() {
                 </div>
                 
                 <button 
-                  onClick={() => alert("Checkout process would start here.")}
-                  className="w-full py-3 bg-gradient-to-r from-[#ff0055] to-[#ff0088] text-white font-semibold rounded-sm shadow-lg shadow-[#ff0055]/20 hover:opacity-90 transition-opacity"
+                  onClick={handleCheckout}
+                  disabled={isCheckingOut}
+                  className="w-full py-3 bg-gradient-to-r from-[#ff0055] to-[#ff0088] text-white font-semibold rounded-sm shadow-lg shadow-[#ff0055]/20 hover:opacity-90 transition-opacity disabled:opacity-50"
                 >
-                  Proceed to Checkout
+                  {isCheckingOut ? "Processing..." : "Proceed to Checkout"}
                 </button>
               </div>
             </div>

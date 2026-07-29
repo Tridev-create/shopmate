@@ -144,3 +144,16 @@ export async function updateProductDetails(productId: string, data: { name: stri
   revalidatePath("/dashboard/store");
   revalidatePath("/dashboard/store/preview");
 }
+
+// Checkout ตะกร้าสินค้า
+export async function checkoutCart(productIds: string[]) {
+  // เปลี่ยนสถานะสินค้าที่สั่งซื้อเป็น SOLD
+  await prisma.product.updateMany({
+    where: { id: { in: productIds } },
+    data: { status: "SOLD" },
+  });
+
+  // Revalidate หน้า dashboard เพื่อให้อัปเดตยอดขายและกำไรทันที
+  revalidatePath("/dashboard/store");
+  revalidatePath("/dashboard/store/preview");
+}
