@@ -31,8 +31,8 @@ export default function RegisterPage() {
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
       <div className="max-w-md w-full bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
         <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-gray-900">สมัครสมาชิก ShopMate</h1>
-          <p className="text-sm text-gray-500 mt-1">แพลตฟอร์มจัดการร้านฝากขายสินค้า</p>
+          <h1 className="text-2xl font-bold text-gray-900">Register ShopMate</h1>
+          <p className="text-sm text-gray-500 mt-1">Platform to Manage Consignment Stores</p>
         </div>
 
         {error && (
@@ -43,18 +43,18 @@ export default function RegisterPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">ชื่อ-นามสกุล หรือ ชื่อร้าน</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Name (First Name Last Name) or Shop's Name</label>
             <input
               type="text"
               name="name"
               required
-              placeholder="สมชาย ใจดี"
+              placeholder="Enter Your Name"
               className="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-black"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">อีเมล</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
             <input
               type="email"
               name="email"
@@ -65,7 +65,7 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">รหัสผ่าน</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
             <input
               type="password"
               name="password"
@@ -76,16 +76,16 @@ export default function RegisterPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">ประเภทบัญชีของคุณ</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Account Type</label>
             <select
               name="role"
               required
               defaultValue="CUSTOMER"
               className="w-full border rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-black"
             >
-              <option value="STORE">🏪 ร้านค้า (เปิดหน้าร้านและรับฝากขาย)</option>
-              <option value="CONSIGNOR">📦 ผู้ฝากขาย (นำสินค้าไปฝากขายตามร้าน)</option>
-              <option value="CUSTOMER">🛍️ ลูกค้าทั่วไป (ซื้อสินค้า)</option>
+              <option value="STORE">🏪 Store (Opening a shop and selling consignment)</option>
+              <option value="CONSIGNOR">📦 Consignor (Bringing products to consignment)</option>
+              <option value="CUSTOMER">🛍️ Customer (Buying products)</option>
             </select>
           </div>
 
@@ -94,14 +94,14 @@ export default function RegisterPage() {
             disabled={loading}
             className="w-full bg-gray-900 hover:bg-gray-800 text-white font-medium py-2.5 rounded-lg text-sm transition disabled:opacity-50 mt-2"
           >
-            {loading ? "กำลังสร้างบัญชี..." : "สมัครสมาชิกทันที"}
+            {loading ? "Creating account..." : "Register"}
           </button>
         </form>
 
         <p className="text-center text-sm text-gray-500 mt-6">
-          มีบัญชีอยู่แล้ว?{" "}
+          Already have an account?{" "}
           <Link href="/login" className="text-black font-semibold hover:underline">
-            เข้าสู่ระบบที่นี่
+            Log in here
           </Link>
         </p>
       </div>

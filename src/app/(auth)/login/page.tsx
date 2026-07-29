@@ -32,13 +32,13 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
       <div className="max-w-md w-full bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
         <div className="text-center mb-6">
-          <h1 className="text-2xl font-bold text-gray-900">เข้าสู่ระบบ ShopMate</h1>
-          <p className="text-sm text-gray-500 mt-1">ยินดีต้อนรับกลับเข้าสู่ระบบจัดการร้านฝากขาย</p>
+          <h1 className="text-2xl font-bold text-gray-900">Login ShopMate</h1>
+          <p className="text-sm text-gray-500 mt-1">Welcome To ShopMate!</p>
         </div>
 
         {isRegistered && (
           <div className="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm rounded-lg text-center">
-            🎉 สมัครสมาชิกสำเร็จ! กรุณาเข้าสู่ระบบ
+            🎉 Registered Successfully! Please Login
           </div>
         )}
 
@@ -50,7 +50,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">อีเมล</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
             <input
               type="email"
               name="email"
@@ -61,7 +61,7 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">รหัสผ่าน</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
             <input
               type="password"
               name="password"
@@ -76,14 +76,14 @@ export default function LoginPage() {
             disabled={loading}
             className="w-full bg-gray-900 hover:bg-gray-800 text-white font-medium py-2.5 rounded-lg text-sm transition disabled:opacity-50 mt-2"
           >
-            {loading ? "กำลังตรวจสอบข้อมูล..." : "เข้าสู่ระบบ"}
+            {loading ? "Checking..." : "Login"}
           </button>
         </form>
 
         <p className="text-center text-sm text-gray-500 mt-6">
-          ยังไม่มีบัญชีใช่ไหม?{" "}
+          Don't Have an Account?{" "}
           <Link href="/register" className="text-black font-semibold hover:underline">
-            สมัครสมาชิกที่นี่
+            Register Here
           </Link>
         </p>
       </div>
