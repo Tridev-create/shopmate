@@ -3,6 +3,9 @@
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { randomUUID } from "crypto";
+import { writeFile, mkdir } from "fs/promises";
+import { join } from "path";
+import { redirect } from "next/navigation";
 
 // FR-06: สร้างลิงก์รับฝากสำหรับผู้ฝากขาย
 export async function generateInviteLink(storeId: string, customCommission?: number) {
@@ -33,4 +36,80 @@ export async function markProductAsSettled(productId: string) {
     data: { status: "SETTLED" },
   });
   revalidatePath("/dashboard/store");
+}
+
+// สร้างสินค้าใหม่ (Add Product Form)
+export async function createProduct(formData: FormData) {
+  // ดึง Store แรกของระบบสำหรับโหมด Demo
+  const store = await prisma.store.findFirst();
+  if (!store) throw new Error("Store not found");
+
+  const name = formData.get("name") as string;
+  const description = formData.get("description") as string;
+  const price = parseFloat(formData.get("price") as string);
+  const consignorId = formData.get("consignorId") as string;
+  const commissionRate = parseFloat(formData.get("commissionRate") as string);
+  const commissionType = formData.get("commissionType") as "PERCENTAGE" | "FIXED_AMOUNT";
+  
+  const image = formData.get("image") as File;
+  let imageUrl = null;
+
+  if (image && image.size > 0) {
+    const bytes = await image.arrayBuffer();
+    const buffer = Buffer.from(bytes);
+    
+    // สร้างโฟลเดอร์ถ้ายังไม่มี
+    const uploadDir = join(process.cwd(), "public", "uploads");
+    await mkdir(uploadDir, { recursive: true });
+    
+    // เซฟไฟล์
+    const fileName = `${randomUUID()}-${image.name}`;
+    const filePath = join(uploadDir, fileName);
+    await writeFile(filePath, buffer);
+    
+    imageUrl = `/uploads/${fileName}`;
+  }
+
+  // คำนวณส่วนแบ่ง
+  let storeProfit = 0;
+  let consignorAmount = 0;
+  
+  if (commissionType === "PERCENTAGE") {
+    storeProfit = (price * commissionRate) / 100;
+  } else {
+    storeProfit = commissionRate;
+  }
+  
+  consignorAmount = price - storeProfit;
+  
+  // ป้องกันยอดติดลบ
+  if (consignorAmount < 0) consignorAmount = 0;
+
+  await prisma.product.create({
+    data: {
+      storeId: store.id,
+      consignorId,
+      name,
+      description,
+      price,
+      commissionType,
+      commissionRate,
+      storeProfit,
+      consignorAmount,
+      imageUrl,
+      status: "AVAILABLE",
+    },
+  });
+
+  revalidatePath("/dashboard/store");
+  redirect("/dashboard/store");
+}
+
+// ลบสินค้า
+export async function deleteProduct(productId: string) {
+  await prisma.product.delete({
+    where: { id: productId },
+  });
+  revalidatePath("/dashboard/store");
+  revalidatePath("/dashboard/store/preview");
 }

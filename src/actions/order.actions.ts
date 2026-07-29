@@ -11,7 +11,7 @@ export async function createOrder(storeId: string, customerId: string, productId
 
   if (products.length === 0) throw new Error("สินค้าถูกขายไปแล้ว หรือไม่มีในระบบ");
 
-  const totalAmount = products.reduce((sum, p) => sum + p.price, 0);
+  const totalAmount = products.reduce((sum: number, p) => sum + p.price, 0);
 
   const order = await prisma.order.create({
     data: {
