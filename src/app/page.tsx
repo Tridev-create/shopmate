@@ -10,6 +10,7 @@ export default async function HomePage() {
     const role = (session.user as any).role;
     if (role === "STORE") redirect("/dashboard/store");
     if (role === "CONSIGNOR") redirect("/dashboard/consignor");
+    if (role === "CUSTOMER") redirect("/dashboard/customer");
     if (role === "ADMIN") redirect("/dashboard/admin");
   }
 

@@ -63,7 +63,7 @@ export default async function PublicStorefront({ params }: { params: Promise<{ s
               <Link 
                 href={`/store/${slug}/${product.id}`}
                 key={product.id} 
-                className="bg-[#222] border border-[#333] hover:border-[#555] rounded-sm overflow-hidden transition-all group flex flex-col cursor-pointer hover:shadow-xl hover:shadow-black/50 hover:-translate-y-0.5"
+                className="bg-[#222] border border-[#333] hover:border-[#555] rounded-2xl overflow-hidden transition-all group flex flex-col cursor-pointer hover:shadow-xl hover:shadow-black/50 hover:-translate-y-0.5"
               >
                 {/* Image Area */}
                 <div className="relative aspect-square bg-white w-full flex items-center justify-center p-2">
@@ -97,7 +97,7 @@ export default async function PublicStorefront({ params }: { params: Promise<{ s
                   <div className="mt-auto">
                     {/* Price */}
                     <div className="flex items-baseline gap-1">
-                      <span className="text-[#f57224] text-lg font-semibold tracking-tight">
+                      <span className="text-[#ff0055] text-lg font-semibold tracking-tight">
                         ฿{product.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </span>
                     </div>

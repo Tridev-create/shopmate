@@ -1,5 +1,7 @@
 "use server";
 
+import { auth } from "@/auth";
+
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { randomUUID } from "crypto";
@@ -148,14 +150,33 @@ export async function updateProductDetails(productId: string, data: { name: stri
 
 // Checkout ตะกร้าสินค้า
 export async function checkoutCart(productIds: string[]) {
+  const session = await auth();
+  const customerId = session?.user?.id;
+
+  if (productIds.length > 0 && customerId) {
+    const products = await prisma.product.findMany({ where: { id: { in: productIds } } });
+    if (products.length > 0) {
+      await prisma.order.create({
+        data: {
+          storeId: products[0].storeId,
+          customerId: customerId,
+          totalAmount: products.reduce((acc, p) => acc + p.price, 0),
+          status: "PENDING",
+          products: { connect: productIds.map((id) => ({ id })) },
+        },
+      });
+    }
+  }
+
   // เปลี่ยนสถานะสินค้าที่สั่งซื้อเป็น SOLD
   await prisma.product.updateMany({
     where: { id: { in: productIds } },
     data: { status: "SOLD" },
   });
 
-  // Revalidate หน้า dashboard เพื่อให้อัปเดตยอดขายและกำไรทันที
+  // Revalidate หน้าต่างๆ ที่เกี่ยวข้อง
   revalidatePath("/dashboard/store");
   revalidatePath("/dashboard/store/preview");
+  revalidatePath("/dashboard/customer");
 }
 

@@ -50,7 +50,7 @@ export default async function StorefrontPreview() {
               <Link 
                 href={`/dashboard/store/preview/${product.id}`}
                 key={product.id} 
-                className="relative bg-[#222] border border-[#333] hover:border-[#555] rounded-sm overflow-hidden transition-all group flex flex-col cursor-pointer hover:shadow-xl hover:shadow-black/50 hover:-translate-y-0.5"
+                className="relative bg-[#222] border border-[#333] hover:border-[#555] rounded-2xl overflow-hidden transition-all group flex flex-col cursor-pointer hover:shadow-xl hover:shadow-black/50 hover:-translate-y-0.5"
               >
                 {/* Delete Button (Only visible on hover) */}
                 <DeleteProductButton productId={product.id} />
@@ -87,7 +87,7 @@ export default async function StorefrontPreview() {
                   <div className="mt-auto">
                     {/* Price */}
                     <div className="flex items-baseline gap-1">
-                      <span className="text-[#f57224] text-lg font-semibold tracking-tight">
+                      <span className="text-[#ff0055] text-lg font-semibold tracking-tight">
                         ฿{product.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </span>
                     </div>

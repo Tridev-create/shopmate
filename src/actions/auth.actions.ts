@@ -60,6 +60,7 @@ export async function loginAction(formData: FormData) {
   if (user) {
     if (user.role === "STORE") redirectTo = "/dashboard/store";
     else if (user.role === "CONSIGNOR") redirectTo = "/dashboard/consignor";
+    else if (user.role === "CUSTOMER") redirectTo = "/dashboard/customer";
     else if (user.role === "ADMIN") redirectTo = "/dashboard/admin";
   }
 
