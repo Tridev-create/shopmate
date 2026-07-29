@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Users, Clock, BadgeCheck, ImageIcon, X, Edit, Save } from "lucide-react";
-import { updateProductDetails } from "@/actions/store.actions";
+import { Users, Clock, BadgeCheck, ImageIcon, X, Edit, Save, Trash2 } from "lucide-react";
+import { updateProductDetails, deleteProduct } from "@/actions/store.actions";
 
 export default function ProductRowClient({ item, actionButton }: { item: any, actionButton: React.ReactNode }) {
   const [showImage, setShowImage] = useState(false);
@@ -27,6 +27,18 @@ export default function ProductRowClient({ item, actionButton }: { item: any, ac
       alert("Error updating product");
     } finally {
       setIsSaving(false);
+    }
+  };
+
+  const handleDelete = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (confirm("Are you sure you want to delete this product? This action cannot be undone.")) {
+      try {
+        await deleteProduct(item.id);
+      } catch (error) {
+        console.error("Failed to delete product:", error);
+        alert("Error deleting product");
+      }
     }
   };
 
@@ -83,6 +95,13 @@ export default function ProductRowClient({ item, actionButton }: { item: any, ac
             title="Edit Product"
           >
             <Edit size={16} />
+          </button>
+          <button 
+            onClick={handleDelete}
+            className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+            title="Delete Product"
+          >
+            <Trash2 size={16} />
           </button>
           {actionButton}
         </td>

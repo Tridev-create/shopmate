@@ -111,6 +111,7 @@ export async function deleteProduct(productId: string) {
     where: { id: productId },
   });
   revalidatePath("/dashboard/store");
+  revalidatePath("/dashboard/consignor");
   revalidatePath("/dashboard/store/preview");
 }
 
@@ -157,3 +158,4 @@ export async function checkoutCart(productIds: string[]) {
   revalidatePath("/dashboard/store");
   revalidatePath("/dashboard/store/preview");
 }
+

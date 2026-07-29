@@ -1,12 +1,12 @@
 import { prisma } from "@/lib/prisma";
 import { markProductAsSettled } from "@/actions/store.actions";
 import Link from "next/link";
-import { 
-  PackageSearch, 
-  Wallet, 
-  CircleDollarSign, 
-  BadgeCheck, 
-  Clock, 
+import {
+  PackageSearch,
+  Wallet,
+  CircleDollarSign,
+  BadgeCheck,
+  Clock,
   Plus,
   Users,
   Eye
@@ -17,6 +17,7 @@ import ShareStoreButton from "./ShareStoreButton";
 export default async function StoreDashboard() {
   const store = await prisma.store.findFirst({
     include: {
+      owner: true,
       products: {
         include: { consignor: true },
         orderBy: { id: "desc" },
@@ -32,7 +33,7 @@ export default async function StoreDashboard() {
 
   return (
     <div className="max-w-6xl mx-auto p-4 md:p-8 min-h-screen">
-      
+
       {/* Header Section */}
       <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
@@ -40,15 +41,15 @@ export default async function StoreDashboard() {
             Hi, Welcome back <span className="text-xl">👋</span>
           </h1>
           <p className="text-slate-500 mt-1 text-sm">
-            {store.name} Dashboard - Manage your consigned items and revenue
+            {store.owner?.name ? `ร้านค้าของ ${store.owner.name}` : store.name} Dashboard - Manage your consigned items and revenue
           </p>
         </div>
-        
+
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center gap-3">
           <ShareStoreButton storeSlug={store.slug} />
-          <Link 
-            href="/dashboard/store/add" 
+          <Link
+            href="/dashboard/store/add"
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0052FF] hover:bg-[#0040cc] text-white text-sm font-medium rounded-xl transition-colors shadow-sm"
           >
             <Plus size={18} strokeWidth={2.5} />
@@ -59,7 +60,7 @@ export default async function StoreDashboard() {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        
+
         {/* Card 1: Total Revenue (Blue) */}
         <div className="bg-gradient-to-br from-[#E8F0FF] to-[#F5F8FF] rounded-2xl p-5 shadow-sm border border-blue-50 relative overflow-hidden flex flex-col justify-between h-36">
           <div className="flex justify-between items-start">
@@ -77,7 +78,7 @@ export default async function StoreDashboard() {
             </div>
             {/* Sparkline Mock */}
             <svg width="60" height="30" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
-              <path d="M0 25L10 15L20 20L30 5L40 10L50 0L60 15" stroke="#0052FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M0 25L10 15L20 20L30 5L40 10L50 0L60 15" stroke="#0052FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
         </div>
@@ -98,7 +99,7 @@ export default async function StoreDashboard() {
               <p className="text-2xl font-bold text-slate-800">฿{totalStoreProfit.toLocaleString()}</p>
             </div>
             <svg width="60" height="30" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
-              <path d="M0 15L15 25L30 5L45 20L60 0" stroke="#9333EA" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M0 15L15 25L30 5L45 20L60 0" stroke="#9333EA" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
         </div>
@@ -119,7 +120,7 @@ export default async function StoreDashboard() {
               <p className="text-2xl font-bold text-slate-800">{store.products.filter((p) => p.status === "SOLD" || p.status === "SETTLED").length}</p>
             </div>
             <svg width="60" height="30" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
-              <path d="M0 10L10 20L25 15L40 25L60 5" stroke="#D97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M0 10L10 20L25 15L40 25L60 5" stroke="#D97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
         </div>
@@ -140,7 +141,7 @@ export default async function StoreDashboard() {
               <p className="text-2xl font-bold text-slate-800">{store.products.length}</p>
             </div>
             <svg width="60" height="30" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
-              <path d="M0 20L15 5L30 15L45 0L60 10" stroke="#E11D48" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M0 20L15 5L30 15L45 0L60 10" stroke="#E11D48" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
         </div>
@@ -148,7 +149,7 @@ export default async function StoreDashboard() {
 
       {/* Main Charts Section (Mock UI) */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-        
+
         {/* Pie Chart Mock */}
         <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
           <h3 className="font-semibold text-slate-800 mb-6">Sales by Category</h3>
@@ -183,7 +184,7 @@ export default async function StoreDashboard() {
               <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-[#93C5FD]"></div>Consignor Payout</div>
             </div>
           </div>
-          
+
           <div className="flex-1 flex items-end gap-2 md:gap-4 lg:gap-6 mt-4 relative h-[200px] border-b border-slate-100 pb-2">
             {/* Y-Axis labels */}
             <div className="absolute left-0 top-0 bottom-2 flex flex-col justify-between text-[10px] text-slate-400 pointer-events-none">
@@ -247,9 +248,9 @@ export default async function StoreDashboard() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {store.products.map((item) => (
-                <ProductRowClient 
-                  key={item.id} 
-                  item={item} 
+                <ProductRowClient
+                  key={item.id}
+                  item={item}
                   actionButton={
                     item.status === "SOLD" ? (
                       <form action={markProductAsSettled.bind(null, item.id)}>
@@ -261,7 +262,7 @@ export default async function StoreDashboard() {
                   }
                 />
               ))}
-              
+
               {store.products.length === 0 && (
                 <tr>
                   <td colSpan={7} className="px-6 py-12 text-center text-slate-500">

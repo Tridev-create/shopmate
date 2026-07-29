@@ -1,11 +1,11 @@
 import { prisma } from "@/lib/prisma";
-import { 
-  PackageSearch, 
-  Wallet, 
-  CircleDollarSign, 
-  ArrowRightCircle, 
-  BadgeCheck, 
-  Clock, 
+import {
+  PackageSearch,
+  Wallet,
+  CircleDollarSign,
+  ArrowRightCircle,
+  BadgeCheck,
+  Clock,
   Store
 } from "lucide-react";
 
@@ -31,7 +31,7 @@ export default async function ConsignorDashboard() {
 
   return (
     <div className="max-w-6xl mx-auto p-4 md:p-8 min-h-screen ">
-      
+
       {/* Header Section */}
       <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
@@ -46,7 +46,7 @@ export default async function ConsignorDashboard() {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-        
+
         {/* Card 1: Settled Payout (Purple) */}
         <div className="bg-gradient-to-br from-[#F5EEFF] to-[#FAF5FF] rounded-2xl p-6 shadow-sm border border-purple-50 relative overflow-hidden flex flex-col justify-between h-40">
           <div className="flex justify-between items-start">
@@ -60,7 +60,7 @@ export default async function ConsignorDashboard() {
               <p className="text-3xl font-bold text-slate-800">฿{totalEarned.toLocaleString()}</p>
             </div>
             <svg width="80" height="40" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
-              <path d="M0 15L15 25L30 5L45 20L60 0" stroke="#9333EA" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M0 15L15 25L30 5L45 20L60 0" stroke="#9333EA" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
         </div>
@@ -78,7 +78,7 @@ export default async function ConsignorDashboard() {
               <p className="text-3xl font-bold text-slate-800">฿{pendingPayout.toLocaleString()}</p>
             </div>
             <svg width="80" height="40" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
-              <path d="M0 10L10 20L25 15L40 25L60 5" stroke="#D97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M0 10L10 20L25 15L40 25L60 5" stroke="#D97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </div>
         </div>
@@ -135,22 +135,21 @@ export default async function ConsignorDashboard() {
                     ฿{item.consignorAmount.toLocaleString()}
                   </td>
                   <td className="px-6 py-4 text-center">
-                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border ${
-                      item.status === "SOLD" ? "bg-amber-50 text-amber-700 border-amber-200" :
-                      item.status === "SETTLED" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : 
-                      "bg-gray-50 text-gray-600 border-gray-200"
-                    }`}>
+                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border ${item.status === "SOLD" ? "bg-amber-50 text-amber-700 border-amber-200" :
+                        item.status === "SETTLED" ? "bg-emerald-50 text-emerald-700 border-emerald-200" :
+                          "bg-gray-50 text-gray-600 border-gray-200"
+                      }`}>
                       {item.status === "SOLD" && <Clock size={12} />}
                       {item.status === "SETTLED" && <BadgeCheck size={12} />}
-                      
-                      {item.status === "SETTLED" ? "Settled" : 
-                       item.status === "SOLD" ? "Pending" : 
-                       item.status}
+
+                      {item.status === "SETTLED" ? "Settled" :
+                        item.status === "SOLD" ? "Pending" :
+                          item.status}
                     </span>
                   </td>
                 </tr>
               ))}
-              
+
               {consignments.length === 0 && (
                 <tr>
                   <td colSpan={6} className="px-6 py-12 text-center text-slate-500">
