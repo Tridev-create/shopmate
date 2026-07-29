@@ -10,6 +10,7 @@ import {
   Percent, 
   Banknote 
 } from "lucide-react";
+import ImageUploadClient from "./ImageUploadClient";
 
 export default async function StoreAddProduct() {
   // ดึงรายชื่อผู้ฝากขายที่มีอยู่ในระบบ (Role = CONSIGNOR) มาเพื่อโชว์ใน Dropdown
@@ -43,22 +44,8 @@ export default async function StoreAddProduct() {
           <form action={createProduct} className="space-y-8">
             
             {/* Image Upload Area */}
-            <div>
-              <label className="block text-sm font-semibold text-slate-700 mb-2">Product Image</label>
-              <div className="relative border-2 border-dashed border-slate-200 rounded-xl p-8 text-center hover:bg-slate-50 transition-colors cursor-pointer group overflow-hidden">
-                <input 
-                  type="file" 
-                  name="image" 
-                  accept="image/*" 
-                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" 
-                />
-                <div className="w-16 h-16 bg-indigo-50 text-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
-                  <UploadCloud size={28} />
-                </div>
-                <p className="text-sm font-medium text-slate-700 relative z-0">Click to upload or drag and drop</p>
-                <p className="text-xs text-slate-500 mt-1 relative z-0">PNG, JPG or WEBP (max. 5MB)</p>
-              </div>
-            </div>
+            {/* Image Upload Area */}
+            <ImageUploadClient />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Product Name */}

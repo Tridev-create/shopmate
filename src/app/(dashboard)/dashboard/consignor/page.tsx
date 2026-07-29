@@ -11,9 +11,14 @@ import {
 
 export default async function ConsignorDashboard() {
   const consignments = await prisma.product.findMany({
+    where: {
+      status: {
+        in: ["SOLD", "SETTLED"]
+      }
+    },
     include: { store: true },
     orderBy: { id: "desc" },
-    take: 10,
+    take: 50,
   });
 
   const totalEarned = consignments
@@ -28,67 +33,54 @@ export default async function ConsignorDashboard() {
     <div className="max-w-6xl mx-auto p-4 md:p-8 min-h-screen ">
       
       {/* Header Section */}
-      <div className="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Consignment Overview
+          <h1 className="text-2xl font-bold tracking-tight text-slate-800 flex items-center gap-2">
+            Hi, Welcome back <span className="text-xl">👋</span>
           </h1>
-          <p className="text-slate-500 mt-2 flex items-center gap-2">
-            Welcome back! Here is the performance of all your consigned products.
+          <p className="text-slate-500 mt-1 text-sm">
+            Consignment Overview - Track your performance across all stores
           </p>
         </div>
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        {/* Card 1: Total Items */}
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition-shadow relative overflow-hidden group">
-          <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-blue-50 rounded-full blur-xl group-hover:bg-blue-100 transition-colors"></div>
-          <div className="flex items-center gap-4 mb-4 relative z-10">
-            <div className="p-3 bg-blue-100 text-blue-600 rounded-xl">
-              <PackageSearch size={24} strokeWidth={2.5} />
-            </div>
-            <div>
-              <h2 className="text-sm font-medium text-slate-500">Total Consigned Items</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        
+        {/* Card 1: Settled Payout (Purple) */}
+        <div className="bg-gradient-to-br from-[#F5EEFF] to-[#FAF5FF] rounded-2xl p-6 shadow-sm border border-purple-50 relative overflow-hidden flex flex-col justify-between h-40">
+          <div className="flex justify-between items-start">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-purple-500 to-purple-400 shadow-inner flex items-center justify-center text-white">
+              <Wallet size={24} />
             </div>
           </div>
-          <p className="text-4xl font-extrabold text-slate-800 relative z-10">
-            {consignments.length} <span className="text-lg font-medium text-slate-400">items</span>
-          </p>
+          <div className="mt-4 flex justify-between items-end">
+            <div>
+              <p className="text-slate-500 text-sm font-medium mb-1">Settled Payout (Available to withdraw)</p>
+              <p className="text-3xl font-bold text-slate-800">฿{totalEarned.toLocaleString()}</p>
+            </div>
+            <svg width="80" height="40" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
+              <path d="M0 15L15 25L30 5L45 20L60 0" stroke="#9333EA" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
         </div>
 
-        {/* Card 2: Pending Payout */}
-        <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-6 shadow-sm border border-amber-100 hover:shadow-md transition-shadow relative overflow-hidden group">
-          <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-amber-200/50 rounded-full blur-xl group-hover:bg-amber-300/40 transition-colors"></div>
-          <div className="flex items-center gap-4 mb-4 relative z-10">
-            <div className="p-3 bg-amber-100 text-amber-600 rounded-xl shadow-sm">
-              <Clock size={24} strokeWidth={2.5} />
-            </div>
-            <div>
-              <h2 className="text-sm font-medium text-amber-700">Pending Payout (Sold)</h2>
+        {/* Card 2: Pending Payout (Yellow) */}
+        <div className="bg-gradient-to-br from-[#FFF8E6] to-[#FFFCF5] rounded-2xl p-6 shadow-sm border border-amber-50 relative overflow-hidden flex flex-col justify-between h-40">
+          <div className="flex justify-between items-start">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-400 to-amber-300 shadow-inner flex items-center justify-center text-white">
+              <Clock size={24} />
             </div>
           </div>
-          <p className="text-4xl font-extrabold text-amber-600 relative z-10">
-            <span className="text-2xl mr-1">฿</span>
-            {pendingPayout.toLocaleString()}
-          </p>
-        </div>
-
-        {/* Card 3: Settled Payout */}
-        <div className="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-6 shadow-sm border border-emerald-100 hover:shadow-md transition-shadow relative overflow-hidden group">
-          <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-emerald-200/50 rounded-full blur-xl group-hover:bg-emerald-300/40 transition-colors"></div>
-          <div className="flex items-center gap-4 mb-4 relative z-10">
-            <div className="p-3 bg-emerald-100 text-emerald-600 rounded-xl shadow-sm">
-              <Wallet size={24} strokeWidth={2.5} />
-            </div>
+          <div className="mt-4 flex justify-between items-end">
             <div>
-              <h2 className="text-sm font-medium text-emerald-700">Settled Payout</h2>
+              <p className="text-slate-500 text-sm font-medium mb-1">Pending Payout (Awaiting store confirmation)</p>
+              <p className="text-3xl font-bold text-slate-800">฿{pendingPayout.toLocaleString()}</p>
             </div>
+            <svg width="80" height="40" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
+              <path d="M0 10L10 20L25 15L40 25L60 5" stroke="#D97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
           </div>
-          <p className="text-4xl font-extrabold text-emerald-600 relative z-10">
-            <span className="text-2xl mr-1">฿</span>
-            {totalEarned.toLocaleString()}
-          </p>
         </div>
       </div>
 
@@ -110,7 +102,7 @@ export default async function ConsignorDashboard() {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-slate-50/50 border-b border-slate-100 text-slate-500 text-sm">
-                <th className="px-6 py-4 font-medium">Product Name</th>
+                <th className="px-6 py-4 font-medium">Sold Product</th>
                 <th className="px-6 py-4 font-medium">Store</th>
                 <th className="px-6 py-4 font-medium text-right">Selling Price</th>
                 <th className="px-6 py-4 font-medium text-right">Commission</th>
@@ -144,18 +136,16 @@ export default async function ConsignorDashboard() {
                   </td>
                   <td className="px-6 py-4 text-center">
                     <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border ${
-                      item.status === "AVAILABLE" ? "bg-slate-50 text-slate-600 border-slate-200" :
                       item.status === "SOLD" ? "bg-amber-50 text-amber-700 border-amber-200" :
                       item.status === "SETTLED" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : 
                       "bg-gray-50 text-gray-600 border-gray-200"
                     }`}>
-                      {item.status === "AVAILABLE" && <span className="w-1.5 h-1.5 rounded-full bg-slate-400"></span>}
                       {item.status === "SOLD" && <Clock size={12} />}
                       {item.status === "SETTLED" && <BadgeCheck size={12} />}
                       
                       {item.status === "SETTLED" ? "Settled" : 
                        item.status === "SOLD" ? "Pending" : 
-                       "Available"}
+                       item.status}
                     </span>
                   </td>
                 </tr>
@@ -164,7 +154,7 @@ export default async function ConsignorDashboard() {
               {consignments.length === 0 && (
                 <tr>
                   <td colSpan={6} className="px-6 py-12 text-center text-slate-500">
-                    No consigned items at the moment.
+                    You haven't sold any items yet.
                   </td>
                 </tr>
               )}
