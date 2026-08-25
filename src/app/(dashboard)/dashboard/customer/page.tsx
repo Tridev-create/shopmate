@@ -33,6 +33,19 @@ export default async function CustomerDashboard(props: Props) {
     orderBy: { createdAt: "desc" },
   });
 
+  // Fetch customer's wishlist
+  const wishlists = await prisma.wishlistItem.findMany({
+    where: { userId },
+    include: {
+      product: {
+        include: {
+          store: true,
+        }
+      }
+    },
+    orderBy: { createdAt: "desc" },
+  });
+
   const totalSpent = orders.reduce((acc, order) => acc + order.totalAmount, 0);
   const totalItems = orders.reduce((acc, order) => acc + order.products.length, 0);
 
@@ -296,17 +309,49 @@ export default async function CustomerDashboard(props: Props) {
 
           {tab === 'wishlist' && (
             <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden p-6">
-              <div className="text-center py-20">
-                <div className="w-24 h-24 bg-orange-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-orange-100">
-                  <Heart size={36} className="text-orange-500" />
+              {wishlists.length === 0 ? (
+                <div className="text-center py-20">
+                  <div className="w-24 h-24 bg-orange-50 rounded-full flex items-center justify-center mx-auto mb-6 border border-orange-100">
+                    <Heart size={36} className="text-orange-500" />
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">Wishlist is empty</h3>
+                  <p className="text-slate-500 text-sm max-w-md mx-auto mb-8">You haven't saved any items yet. Start adding items to your wishlist to easily find them later!</p>
+                  <Link href="/" className="inline-flex items-center gap-2 px-6 py-3 bg-orange-500 text-white font-medium rounded-xl shadow-lg shadow-orange-500/20 hover:bg-orange-600 transition-colors">
+                    <ShoppingBag size={18} />
+                    Explore Products
+                  </Link>
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2">Wishlist is empty</h3>
-                <p className="text-slate-500 text-sm max-w-md mx-auto mb-8">You haven't saved any items yet. Start adding items to your wishlist to easily find them later!</p>
-                <Link href="/" className="inline-flex items-center gap-2 px-6 py-3 bg-orange-500 text-white font-medium rounded-xl shadow-lg shadow-orange-500/20 hover:bg-orange-600 transition-colors">
-                  <ShoppingBag size={18} />
-                  Explore Products
-                </Link>
-              </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {wishlists.map((item) => (
+                    <div key={item.id} className="bg-white border border-slate-200 rounded-xl overflow-hidden hover:border-slate-300 transition-colors shadow-sm flex flex-col">
+                      <div className="aspect-square bg-slate-50 p-6 flex items-center justify-center border-b border-slate-100 relative">
+                        {item.product.imageUrl ? (
+                          <img src={item.product.imageUrl} alt={item.product.name} className="w-full h-full object-contain" />
+                        ) : (
+                          <span className="text-slate-400 font-medium">No Image</span>
+                        )}
+                        <div className="absolute top-3 right-3 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-sm border border-slate-200 text-[#ff0055]">
+                          <Heart size={16} className="fill-current" />
+                        </div>
+                      </div>
+                      <div className="p-5 flex-1 flex flex-col">
+                        <Link href={`/store/${item.product.store.slug}/${item.product.id}`} className="font-bold text-slate-900 hover:text-orange-500 transition-colors line-clamp-1 mb-1">
+                          {item.product.name}
+                        </Link>
+                        <p className="text-sm text-slate-500 mb-3 line-clamp-2 flex-1">{item.product.description || "No description available"}</p>
+                        
+                        <div className="flex items-center justify-between mt-auto pt-4 border-t border-slate-100">
+                          <span className="font-bold text-slate-900 text-lg">฿{item.product.price.toLocaleString()}</span>
+                          <Link href={`/store/${item.product.store.slug}/${item.product.id}`} className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium rounded-lg transition-colors">
+                            View Product
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 

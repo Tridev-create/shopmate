@@ -51,6 +51,7 @@ model User {
   consignments     StoreConsignor[]
   products         Product[]
   orders           Order[]
+  wishlists        WishlistItem[]
 }
 
 model Store {
@@ -99,9 +100,10 @@ model Product {
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
 
-  store     Store  @relation(fields: [storeId], references: [id])
-  consignor User   @relation(fields: [consignorId], references: [id])
-  order     Order? @relation(fields: [orderId], references: [id])
+  store        Store          @relation(fields: [storeId], references: [id])
+  consignor    User           @relation(fields: [consignorId], references: [id])
+  order        Order?         @relation(fields: [orderId], references: [id])
+  wishlistedBy WishlistItem[]
 }
 
 model Order {
@@ -119,3 +121,16 @@ model Order {
   customer User      @relation(fields: [customerId], references: [id])
   products Product[]
 }
+
+model WishlistItem {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
+
