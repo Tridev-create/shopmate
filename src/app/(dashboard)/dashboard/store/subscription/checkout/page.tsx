@@ -26,10 +26,10 @@ function CheckoutForm() {
 
   const getPlanName = () => {
     switch (plan) {
-      case 'basic': return 'แพ็กเกจร้านค้า Basic';
-      case 'pro': return 'แพ็กเกจร้านค้า Pro';
-      case 'enterprise': return 'แพ็กเกจร้านค้า Enterprise';
-      default: return 'แพ็กเกจร้านค้า';
+      case 'basic': return 'ShopMate Basic Plan';
+      case 'pro': return 'ShopMate Pro Plan';
+      case 'enterprise': return 'ShopMate Enterprise Plan';
+      default: return 'ShopMate Plan';
     }
   };
 
@@ -38,7 +38,7 @@ function CheckoutForm() {
   const totalPrice = basePrice + tax;
 
   const formatPrice = (num: number) => num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  const billingText = billing === 'annual' ? 'รอบบิลรายปี' : 'รอบบิลรายเดือน';
+  const billingText = billing === 'annual' ? 'Billed Annually' : 'Billed Monthly';
 
   const handlePaymentSubmit = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -62,7 +62,7 @@ function CheckoutForm() {
         {/* Left Column: Order Summary */}
         <div className="md:col-span-5 flex flex-col gap-md">
           <div className="bg-surface-container-lowest rounded-xl shadow-sm p-md flex flex-col gap-md">
-            <h2 className="font-headline-md text-headline-md text-on-surface">สรุปคำสั่งซื้อ</h2>
+            <h2 className="font-headline-md text-headline-md text-on-surface">Order Summary</h2>
             <div className="flex items-center gap-sm pb-md border-b border-outline-variant">
               <div className="w-16 h-16 rounded-xl bg-primary flex items-center justify-center shrink-0 shadow-sm">
                 <span className="font-display-lg text-2xl font-bold text-on-primary">SM</span>
@@ -76,17 +76,17 @@ function CheckoutForm() {
 
             <div className="flex flex-col gap-sm py-sm border-b border-outline-variant">
               <div className="flex justify-between items-center">
-                <span className="font-body-md text-body-md text-on-surface-variant">ยอดรวม</span>
+                <span className="font-body-md text-body-md text-on-surface-variant">Subtotal</span>
                 <span className="font-body-md text-body-md text-on-surface">฿{formatPrice(basePrice)}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="font-body-md text-body-md text-on-surface-variant">ภาษี (7%)</span>
+                <span className="font-body-md text-body-md text-on-surface-variant">Tax (7%)</span>
                 <span className="font-body-md text-body-md text-on-surface">฿{formatPrice(tax)}</span>
               </div>
             </div>
 
             <div className="flex justify-between items-center pt-xs">
-              <span className="font-headline-md text-headline-md text-on-surface">ยอดชำระสุทธิ</span>
+              <span className="font-headline-md text-headline-md text-on-surface">Total Due</span>
               <span className="font-display-lg text-display-lg text-primary">฿{formatPrice(totalPrice)}</span>
             </div>
           </div>
@@ -95,11 +95,11 @@ function CheckoutForm() {
           <div className="flex justify-center gap-md py-sm">
             <div className="flex items-center gap-xs text-on-surface-variant">
               <span className="material-symbols-outlined text-[20px]">lock</span>
-              <span className="font-label-md text-label-md">ชำระเงินปลอดภัย</span>
+              <span className="font-label-md text-label-md">Secure Payment</span>
             </div>
             <div className="flex items-center gap-xs text-on-surface-variant">
               <span className="material-symbols-outlined text-[20px]">verified</span>
-              <span className="font-label-md text-label-md">รับประกันการคืนเงิน</span>
+              <span className="font-label-md text-label-md">Money-Back Guarantee</span>
             </div>
           </div>
         </div>
@@ -113,7 +113,7 @@ function CheckoutForm() {
             }`}
           >
             <div className="flex justify-between items-center mb-sm">
-              <h2 className="font-headline-md text-headline-md text-on-surface">เลือกวิธีชำระเงิน</h2>
+              <h2 className="font-headline-md text-headline-md text-on-surface">Payment Method</h2>
               <div className="flex gap-sm">
                 <button
                   onClick={() => setPaymentMethod('card')}
@@ -123,7 +123,7 @@ function CheckoutForm() {
                       : 'bg-surface-container text-on-surface-variant hover:bg-surface-variant'
                   }`}
                 >
-                  <span className="material-symbols-outlined text-[18px]">credit_card</span> บัตรเครดิต
+                  <span className="material-symbols-outlined text-[18px]">credit_card</span> Credit Card
                 </button>
                 <button
                   onClick={() => setPaymentMethod('qr')}
@@ -133,7 +133,7 @@ function CheckoutForm() {
                       : 'bg-surface-container text-on-surface-variant hover:bg-surface-variant'
                   }`}
                 >
-                  <span className="material-symbols-outlined text-[18px]">qr_code_scanner</span> คิวอาร์โค้ด
+                  <span className="material-symbols-outlined text-[18px]">qr_code_scanner</span> QR Code
                 </button>
               </div>
             </div>
@@ -141,7 +141,7 @@ function CheckoutForm() {
             {paymentMethod === 'card' ? (
               <form className="flex flex-col gap-gutter h-full" onSubmit={handlePaymentSubmit}>
                 <div className="flex flex-col gap-xs">
-                  <label className="font-label-md text-label-md text-on-surface-variant">ชื่อบนบัตร</label>
+                  <label className="font-label-md text-label-md text-on-surface-variant">Name on Card</label>
                   <input
                     type="text"
                     required
@@ -151,7 +151,7 @@ function CheckoutForm() {
                 </div>
 
                 <div className="flex flex-col gap-xs">
-                  <label className="font-label-md text-label-md text-on-surface-variant">หมายเลขบัตร</label>
+                  <label className="font-label-md text-label-md text-on-surface-variant">Card Number</label>
                   <div className="relative">
                     <input
                       type="text"
@@ -167,7 +167,7 @@ function CheckoutForm() {
 
                 <div className="grid grid-cols-2 gap-gutter">
                   <div className="flex flex-col gap-xs">
-                    <label className="font-label-md text-label-md text-on-surface-variant">วันหมดอายุ</label>
+                    <label className="font-label-md text-label-md text-on-surface-variant">Expiry Date</label>
                     <input
                       type="text"
                       required
@@ -176,7 +176,7 @@ function CheckoutForm() {
                     />
                   </div>
                   <div className="flex flex-col gap-xs">
-                    <label className="font-label-md text-label-md text-on-surface-variant">รหัส CVC</label>
+                    <label className="font-label-md text-label-md text-on-surface-variant">CVC</label>
                     <input
                       type="text"
                       required
@@ -193,7 +193,7 @@ function CheckoutForm() {
                     className="w-full bg-primary-container text-on-primary-container rounded-lg py-sm px-md font-label-md text-label-md flex justify-center items-center gap-xs hover:opacity-90 transition-opacity relative overflow-hidden"
                   >
                     <span className={`${isProcessing ? 'opacity-0' : 'opacity-100'} transition-opacity`}>
-                      ชำระเงิน ฿{formatPrice(totalPrice)}
+                      Pay ฿{formatPrice(totalPrice)}
                     </span>
                     {isProcessing && (
                       <span className="material-symbols-outlined animate-spin absolute">
@@ -210,8 +210,8 @@ function CheckoutForm() {
                   <div className="w-48 h-48 bg-[url('https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg')] bg-contain bg-no-repeat bg-center opacity-80"></div>
                 </div>
                 <div className="text-center">
-                  <p className="font-body-md text-body-md text-on-surface-variant mb-xs">สแกนเพื่อชำระเงินผ่านแอปธนาคารของคุณ</p>
-                  <p className="font-label-md text-label-md text-primary">ยอดชำระ: ฿{formatPrice(totalPrice)}</p>
+                  <p className="font-body-md text-body-md text-on-surface-variant mb-xs">Scan with your mobile banking app</p>
+                  <p className="font-label-md text-label-md text-primary">Amount Due: ฿{formatPrice(totalPrice)}</p>
                 </div>
                 <div className="mt-auto w-full">
                   <button
@@ -220,7 +220,7 @@ function CheckoutForm() {
                     className="w-full bg-primary-container text-on-primary-container rounded-lg py-sm px-md font-label-md text-label-md flex justify-center items-center gap-xs hover:opacity-90 transition-opacity relative overflow-hidden"
                   >
                     <span className={`${isProcessing ? 'opacity-0' : 'opacity-100'} transition-opacity`}>
-                      จำลองการสแกนสำเร็จ
+                      Simulate Successful Scan
                     </span>
                     {isProcessing && (
                       <span className="material-symbols-outlined animate-spin absolute">
@@ -242,19 +242,19 @@ function CheckoutForm() {
             <div className="w-24 h-24 rounded-full bg-primary-container flex items-center justify-center mb-sm text-on-primary-container">
               <span className="material-symbols-outlined text-[48px]">check_circle</span>
             </div>
-            <h2 className="font-headline-lg text-headline-lg text-on-surface">ชำระเงินสำเร็จ!</h2>
+            <h2 className="font-headline-lg text-headline-lg text-on-surface">Payment Successful!</h2>
             <p className="font-body-lg text-body-lg text-on-surface-variant max-w-[24rem]">
-              แพ็กเกจของคุณถูกต่ออายุเรียบร้อยแล้ว ใบเสร็จถูกจัดส่งไปยังอีเมลของคุณ
+              Your subscription has been renewed. A receipt has been sent to your email.
             </p>
 
             <div className="bg-surface-container rounded-lg p-sm w-full max-w-[24rem] flex justify-between items-center mt-sm">
-              <span className="font-body-md text-body-md text-on-surface-variant">หมายเลขอ้างอิง:</span>
+              <span className="font-body-md text-body-md text-on-surface-variant">Reference ID:</span>
               <span className="font-label-md text-label-md text-on-surface">#QO-88392-A</span>
             </div>
 
             <Link href="/dashboard/store/subscription">
               <button className="mt-md px-lg py-sm bg-surface-container-highest text-on-surface border border-outline font-label-md text-label-md rounded-lg hover:bg-surface-variant transition-colors shadow-sm hover:shadow-md">
-                กลับสู่หน้าหลัก
+                Return to Dashboard
               </button>
             </Link>
           </div>
@@ -266,7 +266,7 @@ function CheckoutForm() {
 
 export default function CheckoutPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">กำลังโหลดข้อมูล...</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
       <CheckoutForm />
     </Suspense>
   );
