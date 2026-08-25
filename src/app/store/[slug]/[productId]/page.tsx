@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Star, MapPin, Truck, ShieldCheck, Share2, Heart, Minus, Plus, QrCode } from "lucide-react";
 import CartIcon from "../CartIcon";
 import AddToCartClient from "../AddToCartClient";
+import AddToWishlistClient from "../AddToWishlistClient";
+import { auth } from "@/auth";
 
 export default async function PublicProductDetail({ params }: { params: Promise<{ slug: string; productId: string }> }) {
   const { slug, productId } = await params;
@@ -16,6 +18,22 @@ export default async function PublicProductDetail({ params }: { params: Promise<
   // Verify the product belongs to the store slug
   if (!product || product.store.slug !== slug) {
     return notFound();
+  }
+
+  const session = await auth();
+  const userId = session?.user?.id;
+
+  let initialIsWishlisted = false;
+  if (userId) {
+    const wishlistItem = await prisma.wishlistItem.findUnique({
+      where: {
+        userId_productId: {
+          userId,
+          productId: product.id,
+        },
+      },
+    });
+    initialIsWishlisted = !!wishlistItem;
   }
 
   // Mock data for UI realism
@@ -170,15 +188,23 @@ export default async function PublicProductDetail({ params }: { params: Promise<
                 </div>
               </div>
 
-              <AddToCartClient 
-                product={{
-                  id: product.id,
-                  name: product.name,
-                  price: product.price,
-                  imageUrl: product.imageUrl
-                }}
-                slug={slug}
-              />
+              <div className="flex flex-col sm:flex-row gap-4 mt-6">
+                <div className="flex-1">
+                  <AddToCartClient 
+                    product={{
+                      id: product.id,
+                      name: product.name,
+                      price: product.price,
+                      imageUrl: product.imageUrl
+                    }}
+                    slug={slug}
+                  />
+                </div>
+                <AddToWishlistClient 
+                  productId={product.id} 
+                  initialIsWishlisted={initialIsWishlisted} 
+                />
+              </div>
 
             </div>
           </div>
