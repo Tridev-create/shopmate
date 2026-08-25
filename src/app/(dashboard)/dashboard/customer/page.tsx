@@ -4,10 +4,11 @@ import { prisma } from "@/lib/prisma";
 import GlobalCartIcon from "@/components/GlobalCartIcon";
 import { ShoppingBag, CreditCard, Package } from "lucide-react";
 import Link from "next/link";
+import { Role } from "@prisma/client";
 
 export default async function CustomerDashboard() {
   const session = await auth();
-  const userRole = (session?.user as any)?.role;
+  const userRole = session?.user?.role;
   const userId = session?.user?.id;
 
   if (userRole !== "CUSTOMER") {
