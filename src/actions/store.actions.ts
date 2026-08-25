@@ -31,15 +31,6 @@ export async function joinStoreWithToken(consignorId: string, storeId: string, t
   revalidatePath("/dashboard/consignor");
 }
 
-// FR-17: ร้านค้าบันทึกว่าโอนเงินส่วนแบ่งคืนให้ผู้ฝากขายแล้ว
-export async function markProductAsSettled(productId: string) {
-  await prisma.product.update({
-    where: { id: productId },
-    data: { status: "SETTLED" },
-  });
-  revalidatePath("/dashboard/store");
-}
-
 // สร้างสินค้าใหม่ (Add Product Form)
 export async function createProduct(formData: FormData) {
   // ดึง Store แรกของระบบสำหรับโหมด Demo

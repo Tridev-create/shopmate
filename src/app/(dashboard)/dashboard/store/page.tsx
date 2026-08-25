@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/prisma";
-import { markProductAsSettled } from "@/actions/store.actions";
 import Link from "next/link";
 import {
   PackageSearch,
@@ -27,7 +26,7 @@ export default async function StoreDashboard() {
 
   if (!store) return <div className="p-8 text-center text-slate-500">Store data not found</div>;
 
-  const soldProducts = store.products.filter((p) => p.status === "SOLD" || p.status === "SETTLED");
+  const soldProducts = store.products.filter((p) => p.status === "SOLD");
   const totalRevenue = soldProducts.reduce((acc, p) => acc + p.price, 0);
   const totalStoreProfit = soldProducts.reduce((acc, p) => acc + p.storeProfit, 0);
 
@@ -117,7 +116,7 @@ export default async function StoreDashboard() {
           <div className="mt-4 flex justify-between items-end">
             <div>
               <p className="text-slate-500 text-sm font-medium mb-1">Sold Items</p>
-              <p className="text-2xl font-bold text-slate-800">{store.products.filter((p) => p.status === "SOLD" || p.status === "SETTLED").length}</p>
+              <p className="text-2xl font-bold text-slate-800">{store.products.filter((p) => p.status === "SOLD").length}</p>
             </div>
             <svg width="60" height="30" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
               <path d="M0 10L10 20L25 15L40 25L60 5" stroke="#D97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -251,15 +250,7 @@ export default async function StoreDashboard() {
                 <ProductRowClient
                   key={item.id}
                   item={item}
-                  actionButton={
-                    item.status === "SOLD" ? (
-                      <form action={markProductAsSettled.bind(null, item.id)}>
-                        <button type="submit" className="bg-slate-900 text-white px-4 py-1.5 rounded-lg text-xs font-medium hover:bg-slate-800 transition-colors shadow-sm">
-                          Confirm Payout
-                        </button>
-                      </form>
-                    ) : null
-                  }
+                  actionButton={null}
                 />
               ))}
 

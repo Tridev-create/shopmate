@@ -24,7 +24,6 @@ enum ProductStatus {
   AVAILABLE
   PENDING
   SOLD
-  SETTLED
 }
 
 enum CommissionType {
