@@ -65,6 +65,7 @@ model Store {
   consignors StoreConsignor[]
   products   Product[]
   orders     Order[]
+  subscription StoreSubscription?
 }
 
 model StoreConsignor {
@@ -118,4 +119,32 @@ model Order {
   store    Store     @relation(fields: [storeId], references: [id])
   customer User      @relation(fields: [customerId], references: [id])
   products Product[]
+}
+
+enum SubscriptionTier {
+  BASIC
+  PROFESSIONAL
+  ENTERPRISE
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELED
+  PAST_DUE
+}
+
+model StoreSubscription {
+  id        String             @id @default(cuid())
+  storeId   String             @unique
+  tier      SubscriptionTier   @default(BASIC)
+  status    SubscriptionStatus @default(ACTIVE)
+  startDate DateTime           @default(now())
+  endDate   DateTime?
+  
+  paymentMethod String?
+  
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+
+  store     Store @relation(fields: [storeId], references: [id])
 }

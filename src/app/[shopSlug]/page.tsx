@@ -25,7 +25,6 @@ export default async function StorefrontPage({ params }: StorefrontProps) {
       <div className="max-w-5xl mx-auto">
         <header className="bg-white rounded-2xl shadow-sm p-8 mb-8 text-center border border-gray-100">
           <h1 className="text-3xl font-extrabold text-gray-900">{store.name}</h1>
-          {store.description && <p className="mt-2 text-gray-600">{store.description}</p>}
         </header>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
@@ -33,7 +32,7 @@ export default async function StorefrontPage({ params }: StorefrontProps) {
             <div key={product.id} className="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100 flex flex-col justify-between">
               <div className="p-5">
                 <div className="aspect-square bg-gray-100 rounded-lg mb-4 flex items-center justify-center text-gray-400 font-medium">
-                  {product.images[0] ? <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover rounded-lg" /> : "No Image"}
+                  {product.imageUrl ? <img src={product.imageUrl} alt={product.name} className="w-full h-full object-cover rounded-lg" /> : <span className="material-symbols-outlined text-gray-400 text-4xl">inventory_2</span>}
                 </div>
                 <h3 className="text-lg font-semibold text-gray-800">{product.name}</h3>
                 <p className="text-sm text-gray-500 mt-1 line-clamp-2">{product.description}</p>
