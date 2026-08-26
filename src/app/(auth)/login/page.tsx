@@ -1,7 +1,7 @@
 // src/app/(auth)/login/page.tsx
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { loginAction } from "@/actions/auth.actions";
 import { useSearchParams } from "next/navigation";
 import { googleSignInAction } from "@/actions/auth.actions";
@@ -13,7 +13,7 @@ const kanit = Kanit({
   weight: "400"
 });
 
-export default function LoginPage() {
+function LoginForm() {
   const searchParams = useSearchParams();
   const isRegistered = searchParams.get("registered") === "true";
 
@@ -61,11 +61,14 @@ export default function LoginPage() {
           </div>
         )} */}
 
-        {error && (
-          <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg text-center">
-            {error}
-          </div>
-        )}
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full bg-gray-900 hover:bg-gray-800 text-white font-medium py-2.5 rounded-lg text-sm transition disabled:opacity-50 mt-2"
+        >
+          {loading ? "Checking..." : "Login"}
+        </button>
+      </form>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
