@@ -7,9 +7,10 @@ interface StorefrontViewProps {
   products: any[];
   shopSlug: string;
   isAdminView?: boolean;
+  headerActions?: React.ReactNode;
 }
 
-export default function StorefrontView({ store, products, shopSlug, isAdminView = false }: StorefrontViewProps) {
+export default function StorefrontView({ store, products, shopSlug, isAdminView = false, headerActions }: StorefrontViewProps) {
   return (
     <div className="min-h-screen bg-[#f8f9fa] text-slate-900 font-sans">
       
@@ -50,8 +51,14 @@ export default function StorefrontView({ store, products, shopSlug, isAdminView 
                 className="pl-9 pr-4 py-2 bg-slate-100 border-none rounded-full text-sm w-64 focus:outline-none focus:ring-2 focus:ring-orange-500/20"
               />
             </div>
-            <ShoppingCart className="text-slate-600 cursor-pointer hover:text-orange-500 transition-colors" size={20} />
-            <User className="text-slate-600 cursor-pointer hover:text-orange-500 transition-colors" size={20} />
+            {headerActions ? headerActions : (
+              <>
+                <ShoppingCart className="text-slate-600 cursor-pointer hover:text-orange-500 transition-colors" size={20} />
+                <Link href="/dashboard/customer">
+                  <User className="text-slate-600 cursor-pointer hover:text-orange-500 transition-colors" size={20} />
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </header>
