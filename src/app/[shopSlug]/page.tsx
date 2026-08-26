@@ -1,19 +1,31 @@
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import SearchBar from "@/components/SearchBar";
+import { Suspense } from "react";
 
 interface StorefrontProps {
   params: Promise<{ shopSlug: string }>;
+  searchParams: Promise<{ q?: string }>;
 }
 
-export default async function StorefrontPage({ params }: StorefrontProps) {
+export default async function StorefrontPage({ params, searchParams }: StorefrontProps) {
   const { shopSlug } = await params;
+  const { q: query } = await searchParams;
 
   const store = await prisma.store.findUnique({
     where: { slug: shopSlug },
     include: {
       products: {
         where: { status: "AVAILABLE" },
+        ...(query
+            ? {
+                name: {
+                  contains: query,
+                  mode: "insensitive", // ค้นหาแบบไม่สนตัวอักษรเล็ก-ใหญ่
+                },
+              }
+            : {}),
       },
     },
   });
@@ -21,6 +33,7 @@ export default async function StorefrontPage({ params }: StorefrontProps) {
   if (!store) notFound();
 
   return (
+    
     <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto">
         <header className="bg-white rounded-2xl shadow-sm p-8 mb-8 text-center border border-gray-100">

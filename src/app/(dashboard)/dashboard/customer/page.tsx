@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { ShoppingBag, CreditCard, Package, LayoutDashboard, Heart, Settings, LogOut, UserCircle } from "lucide-react";
 import Link from "next/link";
+import { Role } from "@prisma/client";
 
 type Props = {
   searchParams: Promise<{ tab?: string }>;
@@ -13,7 +14,7 @@ export default async function CustomerDashboard(props: Props) {
   const tab = searchParams?.tab || "dashboard";
   
   const session = await auth();
-  const userRole = (session?.user as any)?.role;
+  const userRole = session?.user?.role;
   const userId = session?.user?.id;
   const userName = session?.user?.name || "Customer";
 
