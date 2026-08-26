@@ -62,7 +62,7 @@ export default async function StoreDashboard() {
             <span className="material-symbols-outlined text-error mt-1" style={{ fontVariationSettings: "'FILL' 1" }}>error</span>
             <div>
               <h3 className="text-label-md font-label-md text-on-error-container font-bold">Outstanding Payments</h3>
-              <p className="text-body-md font-body-md text-on-error-container mt-1">You have {pendingPayoutProducts.length} consignor payouts pending review. Totaling α╕┐{totalPendingPayout.toLocaleString()}.</p>
+              <p className="text-body-md font-body-md text-on-error-container mt-1">You have {pendingPayoutProducts.length} consignor payouts pending review. Totaling ฿{totalPendingPayout.toLocaleString()}.</p>
             </div>
             <button className="ml-auto text-error font-bold text-label-md font-label-md hover:underline hidden sm:block">Review Now</button>
           </div>
@@ -78,7 +78,7 @@ export default async function StoreDashboard() {
                 {/* <span className="material-symbols-outlined text-sm">payments</span> */}
               </div>
             </div>
-            <h3 className="text-display-lg font-display-lg text-on-surface">α╕┐{totalRevenue.toLocaleString()}</h3>
+            <h3 className="text-display-lg font-display-lg text-on-surface">฿{totalRevenue.toLocaleString()}</h3>
             <p className="text-label-md font-label-md text-secondary mt-3 flex items-center gap-1">
               <span className="material-symbols-outlined text-sm">trending_up</span>
               +12.5% from last week
@@ -93,7 +93,7 @@ export default async function StoreDashboard() {
                 {/* <span className="material-symbols-outlined text-sm">account_balance_wallet</span> */}
               </div>
             </div>
-            <h3 className="text-display-lg font-display-lg text-on-surface">α╕┐{totalStoreProfit.toLocaleString()}</h3>
+            <h3 className="text-display-lg font-display-lg text-on-surface">฿{totalStoreProfit.toLocaleString()}</h3>
             <p className="text-label-md font-label-md text-secondary mt-3 flex items-center gap-1">
               <span className="material-symbols-outlined text-sm">trending_up</span>
               +8.2% from last week
@@ -191,7 +191,7 @@ export default async function StoreDashboard() {
                     <p className="text-xs text-on-surface-variant truncate">Consignor: {p.consignor?.name}</p>
                   </div>
                   <div className="text-right">
-                    <span className="block text-price-display font-price-display text-on-surface">α╕┐{p.price}</span>
+                    <span className="block text-price-display font-price-display text-on-surface">฿{p.price}</span>
                   </div>
                 </div>
               ))}
@@ -234,9 +234,9 @@ export default async function StoreDashboard() {
                   <tr key={item.id} className="hover:bg-surface-container-lowest transition-colors group">
                     <td className="p-3 pl-6 font-bold text-primary truncate max-w-[200px]">{item.name}</td>
                     <td className="p-3">{item.consignor?.name || "Unknown"}</td>
-                    <td className="p-3 text-right font-price-display text-on-surface">α╕┐{item.price.toLocaleString()}</td>
-                    <td className="p-3 text-right text-on-surface-variant">α╕┐{item.storeProfit.toLocaleString()}</td>
-                    <td className="p-3 text-right font-bold text-primary-container">α╕┐{(item.price - item.storeProfit).toLocaleString()}</td>
+                    <td className="p-3 text-right font-price-display text-on-surface">฿{item.price.toLocaleString()}</td>
+                    <td className="p-3 text-right text-on-surface-variant">฿{item.storeProfit.toLocaleString()}</td>
+                    <td className="p-3 text-right font-bold text-primary-container">฿{(item.price - item.storeProfit).toLocaleString()}</td>
                     <td className="p-3 text-center">
                       {item.status === "AVAILABLE" && <span className="bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-1 rounded-full text-xs font-bold border border-tertiary/20 inline-flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Available</span>}
                       {item.status === "SOLD" && <span className="bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-1 rounded-full text-xs font-bold border border-secondary/20 inline-flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-secondary"></span> Sold (Pending)</span>}
