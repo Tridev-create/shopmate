@@ -14,7 +14,7 @@ export default function StoreSidebar({ storeOwnerName }: { storeOwnerName: strin
 
   const navItems = [
     { href: "/dashboard/store", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/dashboard/store/add", label: "Products", icon: Package },
+    { href: "/dashboard/store/preview", label: "Products", icon: Package },
     { href: "/dashboard/store/subscription", label: "Subscription", icon: CreditCard },
     { href: "#", label: "Account", icon: CircleUserRound },
   ];
