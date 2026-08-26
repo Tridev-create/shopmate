@@ -1,214 +1,154 @@
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Star, MapPin, Truck, ShieldCheck, Share2, Heart, Minus, Plus, QrCode } from "lucide-react";
+import { ArrowLeft, ZoomIn } from "lucide-react";
 
 export default async function ProductDetailPreview({ params }: { params: Promise<{ productId: string }> }) {
   const { productId } = await params;
   
   const product = await prisma.product.findUnique({
     where: { id: productId },
-    include: { store: true },
+    include: { 
+      store: true,
+      consignor: true
+    },
   });
 
   if (!product) {
     return notFound();
   }
 
-  // Mock data for UI realism
-  const mockOriginalPrice = product.price * 1.75;
-  const discountPercent = Math.round(((mockOriginalPrice - product.price) / mockOriginalPrice) * 100);
-  const reviewCount = 135;
-  const rating = 4.8;
+  // Calculate pricing metrics for the merchant view
+  const costPrice = product.consignorAmount; 
+  const marginValue = product.storeProfit;
+  const marginPercent = product.price > 0 ? ((marginValue / product.price) * 100).toFixed(1) : "0.0";
+  const mockOriginalPrice = product.price * 1.25;
+
+  // Format dates
+  const addedDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(product.createdAt);
+  const sku = `SKU: ${product.id.substring(product.id.length - 10).toUpperCase()}`;
+
+  // Consignor Share calculations based on commission Rate
+  const storeSharePercent = product.commissionType === "PERCENTAGE" ? product.commissionRate : ((product.commissionRate / product.price) * 100);
+  const consignorSharePercent = 100 - storeSharePercent;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-700 font-sans pb-20">
-      {/* Header */}
-      <div className="bg-white border-b border-slate-200 sticky top-0 z-40">
-        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-          <Link 
-            href="/dashboard/store/preview" 
-            className="flex items-center gap-2 text-slate-500 hover:text-slate-900 transition-colors text-sm font-medium"
-          >
-            <ArrowLeft size={18} /> Back to Storefront
-          </Link>
-          <div className="text-xl font-bold tracking-tight text-slate-900">
-            {/* {product.store.name} */}
-          </div>
-          <div className="w-24 flex justify-end">
-            {/* Search/Cart icons mock could go here */}
-          </div>
-        </div>
+    <div className="min-h-screen bg-[#f8f9fa] text-slate-900 font-sans pb-20">
+      {/* Back to Dashboard Banner */}
+      <div className="bg-orange-500 text-white text-xs py-1.5 px-4 flex justify-between items-center z-50 relative">
+        <Link 
+          href="/dashboard/store/preview" 
+          className="flex items-center gap-1 hover:underline font-medium"
+        >
+          <ArrowLeft size={14} /> Back to Storefront
+        </Link>
+        <span className="font-semibold">PREVIEW MODE</span>
       </div>
 
-      <div className="max-w-[1200px] mx-auto px-4 py-6">
-        <div className="bg-white rounded-sm p-4 md:p-6 shadow-xl border border-slate-200">
+      <div className="max-w-[1000px] mx-auto px-6 py-10">
+        
+        {/* Header Section */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-slate-900 mb-3">{product.name}</h1>
+          <div className="flex items-center gap-4 text-sm text-slate-500">
+            <span className="bg-yellow-400 text-yellow-900 text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 bg-yellow-900 rounded-full inline-block"></span> Active
+            </span>
+            <span>{sku}</span>
+            <span className="w-1 h-1 bg-slate-300 rounded-full inline-block"></span>
+            <span>Added: {addedDate}</span>
+          </div>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
           
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            
-            {/* LEFT COLUMN: Images */}
-            <div className="md:col-span-5 flex flex-col gap-4">
-              {/* Main Image */}
-              <div className="aspect-square bg-white w-full rounded-sm flex items-center justify-center p-4 relative overflow-hidden">
-                {product.imageUrl ? (
-                  <img 
-                    src={product.imageUrl} 
-                    alt={product.name}
-                    className="w-full h-full object-contain"
-                  />
-                ) : (
-                  <div className="text-slate-500 font-semibold text-xl">NO IMAGE</div>
-                )}
-              </div>
-
-              {/* Thumbnails (Mock) */}
-              <div className="flex gap-2">
-                <div className="w-16 h-16 border-2 border-orange-500 p-1 bg-white cursor-pointer rounded-sm">
-                  {product.imageUrl && <img src={product.imageUrl} className="w-full h-full object-contain" />}
-                </div>
-                <div className="w-16 h-16 border-2 border-transparent hover:border-slate-300 p-1 bg-white cursor-pointer transition-colors rounded-sm opacity-60">
-                  {product.imageUrl && <img src={product.imageUrl} className="w-full h-full object-contain" />}
-                </div>
-              </div>
-            </div>
-
-            {/* RIGHT COLUMN: Product Details */}
-            <div className="md:col-span-7 flex flex-col relative">
+          {/* LEFT COLUMN: Product Image */}
+          <div>
+            <div className="aspect-square bg-[#f1f3f5] rounded-3xl p-8 relative flex items-center justify-center">
+              {product.imageUrl ? (
+                <img 
+                  src={product.imageUrl} 
+                  alt={product.name}
+                  className="w-full h-full object-contain drop-shadow-md"
+                />
+              ) : (
+                <div className="text-slate-400 font-semibold text-lg">NO IMAGE</div>
+              )}
               
-              {/* App Download / QR Mock Top Right */}
-              <div className="absolute top-0 right-0 hidden md:flex flex-col items-center gap-1 cursor-pointer opacity-70 hover:opacity-100">
-                <QrCode size={24} />
-                <span className="text-[10px]">App</span>
-              </div>
-
-              {/* Title & LazMall Badge */}
-              <h1 className="text-xl md:text-2xl font-medium text-slate-900 leading-snug pr-12">
-                {product.name}
-              </h1>
-
-              {/* Ratings & Brand */}
-              <div className="flex items-center gap-4 mt-3 pb-4 border-b border-slate-200">
-                <div className="flex items-center gap-1">
-                  <div className="flex text-yellow-400">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <Star key={star} size={14} fill={star <= Math.floor(rating) ? "currentColor" : "transparent"} className="text-yellow-400" />
-                    ))}
-                  </div>
-                  <span className="text-blue-600 text-sm ml-1 hover:underline cursor-pointer">{rating} ({reviewCount})</span>
-                </div>
-                <div className="text-slate-500 text-sm">
-                  Brand: <span className="text-blue-600 hover:underline cursor-pointer">No Brand</span> | <span className="text-blue-600 hover:underline cursor-pointer">More Bedding from {product.store.name}</span>
-                </div>
-              </div>
-
-              {/* Price Block */}
-              <div className="py-4">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-[#f50057] text-4xl font-bold tracking-tight">
-                    <span className="text-2xl mr-1">฿</span>
-                    {product.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2 mt-1">
-                  <span className="text-[#757575] text-sm line-through">
-                    ฿{mockOriginalPrice.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                  </span>
-                  <span className="text-slate-900 text-xs font-semibold px-1 bg-slate-50 border border-[#f50057] rounded-sm">
-                    -{discountPercent}%
-                  </span>
-                </div>
-              </div>
-
-              {/* Delivery Options */}
-              <div className="flex flex-col md:flex-row py-4 border-y border-slate-200 gap-4">
-                <div className="w-24 text-sm text-slate-500">Delivery Options:</div>
-                <div className="flex-1 text-sm flex flex-col gap-3">
-                  <div className="flex items-start gap-2">
-                    <MapPin size={18} className="text-slate-500 mt-0.5 shrink-0" />
-                    <div>
-                      <p className="text-[#ccc]">ปทุมวัน/ Pathum Wan in กรุงเทพมหานคร/ Bangkok, 10110 <span className="text-blue-600 cursor-pointer hover:underline ml-1">CHANGE</span></p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <Truck size={18} className="text-blue-600 mt-0.5 shrink-0" />
-                    <div>
-                      <p className="text-slate-900 font-medium">Guaranteed by Tomorrow <span className="text-blue-600 ml-1">&gt;</span></p>
-                      <p className="text-[#aaa] text-xs mt-1">Standard, with shipping fee ฿29.00</p>
-                      <p className="text-[#aaa] text-xs mt-1">Enjoy free shipping promotion with minimum spend ฿999.00 in certain area from {product.store.name}.</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Return & Warranty
-              <div className="flex flex-col md:flex-row py-4 border-b border-slate-200 gap-4">
-                <div className="w-24 text-sm text-slate-500">Return & Warranty:</div>
-                <div className="flex-1 flex flex-col gap-2">
-                  <div className="flex items-center gap-2 text-sm text-[#ccc]">
-                    <ShieldCheck size={18} className="text-blue-600" />
-                    <span>100% Authentic · Change of Mind · 30 Days Free Return · Warranty not available</span>
-                    <span className="text-blue-600 cursor-pointer ml-auto">&gt;</span>
-                  </div>
-                </div>
-              </div> */}
-
-              {/* Variations (Mock) */}
-              <div className="flex flex-col md:flex-row py-4 gap-4 mt-2">
-                <div className="w-24 text-sm text-slate-500 pt-2">Color:</div>
-                <div className="flex-1">
-                  <div className="text-sm text-[#ccc] mb-2">White</div>
-                  <button className="border border-orange-500 bg-slate-200 text-slate-900 px-3 py-1.5 rounded-sm flex items-center gap-2 text-sm">
-                    <div className="w-6 h-6 bg-white border border-[#444] rounded-sm"></div>
-                    White
-                  </button>
-                </div>
-              </div>
-
-              <div className="flex flex-col md:flex-row pb-4 gap-4">
-                <div className="w-24 text-sm text-slate-500 pt-2">Bedding Size:</div>
-                <div className="flex-1">
-                  <div className="text-sm text-[#ccc] mb-2">Single</div>
-                  <button className="border border-orange-500 bg-slate-200 text-slate-900 px-5 py-1.5 rounded-sm text-sm">
-                    Single
-                  </button>
-                </div>
-              </div>
-
-              {/* Quantity */}
-              <div className="flex flex-col md:flex-row pb-6 gap-4 items-center">
-                <div className="w-24 text-sm text-slate-500">Quantity:</div>
-                <div className="flex items-center bg-slate-50 border border-[#444] rounded-sm">
-                  <button className="w-8 h-8 flex items-center justify-center text-slate-500 hover:bg-slate-200 transition-colors"><Minus size={14} /></button>
-                  <div className="w-12 h-8 flex items-center justify-center text-slate-900 text-sm border-x border-[#444]">1</div>
-                  <button className="w-8 h-8 flex items-center justify-center text-slate-500 hover:bg-slate-200 transition-colors"><Plus size={14} /></button>
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex items-center gap-4 mt-auto pt-4">
-                <button className="flex-1 py-3.5 border-2 border-orange-500 text-orange-600 font-semibold text-lg rounded-sm hover:bg-orange-500/10 transition-colors">
-                  Buy Now
-                </button>
-                <button className="flex-1 py-3.5 bg-gradient-to-r from-[#ff0055] to-[#ff0088] text-slate-900 font-semibold text-lg rounded-sm shadow-lg shadow-[#ff0055]/20 hover:opacity-90 transition-opacity">
-                  Add to Cart
-                </button>
-
-                {/* Share / Like (Mock) */}
-                <div className="flex gap-4 ml-4">
-                  <div className="flex flex-col items-center gap-1 cursor-pointer text-slate-500 hover:text-blue-600 transition-colors">
-                    <Share2 size={20} />
-                    <span className="text-[10px]">Share</span>
-                  </div>
-                  <div className="flex flex-col items-center gap-1 cursor-pointer text-slate-500 hover:text-orange-600 transition-colors">
-                    <Heart size={20} />
-                    <span className="text-[10px]">Like</span>
-                  </div>
-                </div>
-              </div>
-
+              <button className="absolute bottom-4 right-4 bg-white p-2 rounded-full shadow-sm text-slate-500 hover:text-slate-900 transition-colors">
+                <ZoomIn size={20} />
+              </button>
             </div>
           </div>
-          
+
+          {/* RIGHT COLUMN: Metric Cards */}
+          <div className="space-y-6">
+            
+            {/* PRICING DETAILS CARD */}
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+              <h2 className="text-xs font-bold text-slate-500 tracking-wider mb-4 uppercase">Pricing Details</h2>
+              
+              <div className="flex items-baseline gap-3 mb-6">
+                <span className="text-4xl font-bold text-[#b75d1a]">
+                  ฿{product.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </span>
+                <span className="text-slate-400 line-through text-lg">
+                  ฿{mockOriginalPrice.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </span>
+              </div>
+
+              <div className="border-t border-slate-100 pt-5 grid grid-cols-2 gap-4">
+                <div>
+                  <p className="text-sm text-slate-500 mb-1">Cost Price</p>
+                  <p className="text-lg font-bold text-slate-900">
+                    ฿{costPrice.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-sm text-slate-500 mb-1">Margin</p>
+                  <p className="text-lg font-bold text-[#0066cc]">
+                    {marginPercent}%
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* CONSIGNOR AGREEMENT CARD */}
+            <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+              <h2 className="text-xs font-bold text-slate-500 tracking-wider mb-5 uppercase">Consignor Agreement</h2>
+              
+              <div className="bg-slate-50 rounded-xl p-4 flex items-center gap-4 mb-6">
+                <div className="w-12 h-12 bg-[#cce4ff] text-[#0066cc] rounded-full flex items-center justify-center font-bold text-lg">
+                  {product.consignor?.name ? product.consignor.name.substring(0, 2).toUpperCase() : "NA"}
+                </div>
+                <div>
+                  <p className="font-bold text-slate-900">{product.consignor?.name || "Unknown Consignor"}</p>
+                  <Link href="#" className="text-sm text-[#0066cc] hover:underline">View Profile</Link>
+                </div>
+              </div>
+
+              <div className="mb-2 flex justify-between text-sm">
+                <span className="text-slate-500">Revenue Share</span>
+                <span className="font-bold text-slate-900">
+                  {Math.round(consignorSharePercent)}% Consignor / {Math.round(storeSharePercent)}% Store
+                </span>
+              </div>
+              
+              {/* Progress Bar visual for split */}
+              <div className="w-full h-2 flex rounded-full overflow-hidden mb-6">
+                <div className="bg-[#0066cc]" style={{ width: `${consignorSharePercent}%` }}></div>
+                <div className="bg-slate-200" style={{ width: `${storeSharePercent}%` }}></div>
+              </div>
+
+              <div className="border-t border-slate-100 pt-5 flex justify-between items-center">
+                <span className="text-sm text-slate-500">Estimated Payout</span>
+                <span className="text-lg font-bold text-slate-900">
+                  ฿{costPrice.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </span>
+              </div>
+            </div>
+
+          </div>
         </div>
       </div>
     </div>
