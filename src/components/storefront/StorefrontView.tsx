@@ -131,7 +131,7 @@ export default function StorefrontView({ store, products, shopSlug, isAdminView 
 
               const productLink = isAdminView 
                 ? `/dashboard/store/preview/${product.id}`
-                : `/${shopSlug}/product/${product.id}`;
+                : `/store/${shopSlug}/${product.id}`;
 
               return (
                 <Link 
