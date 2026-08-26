@@ -11,13 +11,13 @@ export default function PlansPage() {
   const proPrice = isAnnual ? "26,400" : "2,750";
 
   return (
-    <div className="px-margin-mobile md:px-margin-desktop py-xl max-w-4xl mx-auto">
+    <div className="px-4 md:px-8 py-16 max-w-4xl mx-auto">
       {/* Page Header */}
-      <div className="text-center mb-xl">
-        <h1 className="font-display-lg text-display-lg text-on-surface mb-sm">
+      <div className="text-center mb-16">
+        <h1 className="text-4xl md:text-5xl font-bold text-on-surface mb-3">
           Elevate Your Store
         </h1>
-        <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-lg">
+        <p className="text-lg text-on-surface-variant max-w-2xl mx-auto mb-10">
           Subscribe to ShopMate Pro to unlock all features for managing your online store.
         </p>
 
@@ -25,13 +25,13 @@ export default function PlansPage() {
         <div className="flex items-center justify-center p-1 bg-surface-container-high rounded-full w-fit mx-auto gap-1">
           <button 
             onClick={() => setIsAnnual(false)}
-            className={`px-lg py-sm font-label-md text-label-md rounded-full transition-colors flex items-center gap-xs ${!isAnnual ? 'bg-surface shadow-sm text-on-surface' : 'text-on-surface-variant hover:text-on-surface'}`}
+            className={`px-10 py-3 text-sm font-semibold rounded-full transition-colors flex items-center gap-1 ${!isAnnual ? 'bg-surface shadow-sm text-on-surface' : 'text-on-surface-variant hover:text-on-surface'}`}
           >
             Monthly
           </button>
           <button 
             onClick={() => setIsAnnual(true)}
-            className={`px-lg py-sm font-label-md text-label-md rounded-full transition-colors flex items-center gap-xs ${isAnnual ? 'bg-surface shadow-sm text-on-surface' : 'text-on-surface-variant hover:text-on-surface'}`}
+            className={`px-10 py-3 text-sm font-semibold rounded-full transition-colors flex items-center gap-1 ${isAnnual ? 'bg-surface shadow-sm text-on-surface' : 'text-on-surface-variant hover:text-on-surface'}`}
           >
             Annually 
             <span className="text-primary-container bg-primary text-[10px] leading-none px-2 py-1 rounded-full font-bold">
@@ -44,48 +44,48 @@ export default function PlansPage() {
       {/* Pricing Table (Single Card) */}
       <div className="flex justify-center w-full px-4">
         {/* Professional Plan (Highlighted) */}
-        <div className="bg-surface-container-lowest rounded-[16px] p-lg shadow-md ring-2 ring-primary relative flex flex-col w-full max-w-[400px] z-10 mx-auto">
+        <div className="bg-surface-container-lowest rounded-[16px] p-10 shadow-md ring-2 ring-primary relative flex flex-col w-full max-w-[400px] z-10 mx-auto">
           <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 whitespace-nowrap">
-            <span className="bg-primary text-on-primary font-label-md text-label-md text-xs px-4 py-1 rounded-full uppercase tracking-wider">
+            <span className="bg-primary text-on-primary text-sm font-semibold text-xs px-4 py-1 rounded-full uppercase tracking-wider">
               Popular
             </span>
           </div>
-          <div className="mb-lg mt-sm text-center">
-            <h3 className="font-headline-md text-headline-md text-on-surface mb-xs">ShopMate Pro Plan</h3>
-            <p className="font-body-md text-body-md text-on-surface-variant mb-md">
+          <div className="mb-10 mt-3 text-center">
+            <h3 className="text-2xl font-bold text-on-surface mb-1">ShopMate Pro Plan</h3>
+            <p className="text-base text-on-surface-variant mb-6">
               Everything you need for a growing business
             </p>
             <div className="flex items-baseline justify-center gap-1">
-              <span className="font-display-lg text-display-lg text-primary">฿{proPrice}</span>
-              <span className="font-body-md text-body-md text-on-surface-variant">{billingSuffix}</span>
+              <span className="text-4xl md:text-5xl font-bold text-primary">฿{proPrice}</span>
+              <span className="text-base text-on-surface-variant">{billingSuffix}</span>
             </div>
             {isAnnual && <p className="text-xs text-on-surface-variant mt-1">Average ฿2,200/month</p>}
           </div>
-          <div className="mb-lg">
+          <div className="mb-10">
             <Link href={`/dashboard/store/subscription/checkout?plan=pro&billing=${billingQuery}`}>
-              <button className="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg shadow-md hover:opacity-90 transition-opacity">
+              <button className="w-full bg-primary text-on-primary text-sm font-semibold py-3 rounded-lg shadow-md hover:opacity-90 transition-opacity">
                 Subscribe Now
               </button>
             </Link>
           </div>
           <div className="flex-1">
-            <p className="font-label-md text-label-md text-on-surface mb-md text-left">Benefits included:</p>
-            <ul className="space-y-sm text-left">
-              <li className="flex items-start gap-sm">
+            <p className="text-sm font-semibold text-on-surface mb-6 text-left">Benefits included:</p>
+            <ul className="space-y-3 text-left">
+              <li className="flex items-start gap-3">
                 <span className="material-symbols-outlined text-primary text-sm mt-0.5 shrink-0">check_circle</span>
-                <span className="font-body-md text-body-md text-on-surface-variant">List up to 2,500 products</span>
+                <span className="text-base text-on-surface-variant">List up to 2,500 products</span>
               </li>
-              <li className="flex items-start gap-sm">
+              <li className="flex items-start gap-3">
                 <span className="material-symbols-outlined text-primary text-sm mt-0.5 shrink-0">check_circle</span>
-                <span className="font-body-md text-body-md text-on-surface-variant">Inventory & order management</span>
+                <span className="text-base text-on-surface-variant">Inventory & order management</span>
               </li>
-              <li className="flex items-start gap-sm">
+              <li className="flex items-start gap-3">
                 <span className="material-symbols-outlined text-primary text-sm mt-0.5 shrink-0">check_circle</span>
-                <span className="font-body-md text-body-md text-on-surface-variant">In-depth sales analytics</span>
+                <span className="text-base text-on-surface-variant">In-depth sales analytics</span>
               </li>
-              <li className="flex items-start gap-sm">
+              <li className="flex items-start gap-3">
                 <span className="material-symbols-outlined text-primary text-sm mt-0.5 shrink-0">check_circle</span>
-                <span className="font-body-md text-body-md text-on-surface-variant">24/7 premium support</span>
+                <span className="text-base text-on-surface-variant">24/7 premium support</span>
               </li>
             </ul>
           </div>

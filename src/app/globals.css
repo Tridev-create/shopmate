@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+
 :root {
   --background: #f8f9fa;
   --foreground: #191c1d;
@@ -80,6 +81,9 @@
   --color-on-tertiary-fixed-variant: #004786;
   --color-on-surface-variant: #564334;
 
+}
+
+:root {
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
   --radius-full: 9999px;
@@ -94,6 +98,9 @@
   --spacing-sm: 12px;
   --spacing-margin-mobile: 16px;
 
+}
+
+@theme inline {
   --font-label-md: var(--font-kanit);
   --font-body-lg: var(--font-kanit);
   --font-display-lg: var(--font-kanit);

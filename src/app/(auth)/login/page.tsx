@@ -61,15 +61,6 @@ function LoginForm() {
           </div>
         )} */}
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full bg-gray-900 hover:bg-gray-800 text-white font-medium py-2.5 rounded-lg text-sm transition disabled:opacity-50 mt-2"
-        >
-          {loading ? "Checking..." : "Login"}
-        </button>
-      </form>
-
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-semibold text-[#242224] mb-1">Email</label>
@@ -152,5 +143,13 @@ function LoginForm() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+      <LoginForm />
+    </Suspense>
   );
 }

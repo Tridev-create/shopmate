@@ -52,72 +52,72 @@ function CheckoutForm() {
   };
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-center py-xl w-full relative overflow-hidden min-h-screen">
+    <div className="flex-1 flex flex-col items-center justify-center py-16 w-full relative overflow-hidden min-h-screen">
       {/* Decorative background elements */}
       <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-primary-fixed rounded-full mix-blend-multiply filter blur-[100px] opacity-40 z-0"></div>
       <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-tertiary-fixed rounded-full mix-blend-multiply filter blur-[100px] opacity-40 z-0"></div>
 
-      <div className="w-full max-w-5xl z-10 grid grid-cols-1 md:grid-cols-12 gap-lg items-start relative">
+      <div className="w-full max-w-5xl z-10 grid grid-cols-1 md:grid-cols-12 gap-10 items-start relative">
         
         {/* Left Column: Order Summary */}
-        <div className="md:col-span-5 flex flex-col gap-md">
-          <div className="bg-surface-container-lowest rounded-xl shadow-sm p-md flex flex-col gap-md">
-            <h2 className="font-headline-md text-headline-md text-on-surface">Order Summary</h2>
-            <div className="flex items-center gap-sm pb-md border-b border-outline-variant">
+        <div className="md:col-span-5 flex flex-col gap-6">
+          <div className="bg-surface-container-lowest rounded-xl shadow-sm p-6 flex flex-col gap-6">
+            <h2 className="text-2xl font-bold text-on-surface">Order Summary</h2>
+            <div className="flex items-center gap-3 pb-6 border-b border-outline-variant">
               <div className="w-16 h-16 rounded-xl bg-primary flex items-center justify-center shrink-0 shadow-sm">
                 <span className="font-display-lg text-2xl font-bold text-on-primary">SM</span>
               </div>
               <div className="flex-1">
-                <h3 className="font-label-md text-label-md text-on-surface">{getPlanName()}</h3>
-                <p className="font-body-md text-body-md text-on-surface-variant">{billingText}</p>
+                <h3 className="text-sm font-semibold text-on-surface">{getPlanName()}</h3>
+                <p className="text-base text-on-surface-variant">{billingText}</p>
               </div>
               <div className="font-price-display text-price-display text-on-surface">฿{formatPrice(basePrice)}</div>
             </div>
 
-            <div className="flex flex-col gap-sm py-sm border-b border-outline-variant">
+            <div className="flex flex-col gap-3 py-3 border-b border-outline-variant">
               <div className="flex justify-between items-center">
-                <span className="font-body-md text-body-md text-on-surface-variant">Subtotal</span>
-                <span className="font-body-md text-body-md text-on-surface">฿{formatPrice(basePrice)}</span>
+                <span className="text-base text-on-surface-variant">Subtotal</span>
+                <span className="text-base text-on-surface">฿{formatPrice(basePrice)}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="font-body-md text-body-md text-on-surface-variant">Tax (7%)</span>
-                <span className="font-body-md text-body-md text-on-surface">฿{formatPrice(tax)}</span>
+                <span className="text-base text-on-surface-variant">Tax (7%)</span>
+                <span className="text-base text-on-surface">฿{formatPrice(tax)}</span>
               </div>
             </div>
 
-            <div className="flex justify-between items-center pt-xs">
-              <span className="font-headline-md text-headline-md text-on-surface">Total Due</span>
-              <span className="font-display-lg text-display-lg text-primary">฿{formatPrice(totalPrice)}</span>
+            <div className="flex justify-between items-center pt-1">
+              <span className="text-2xl font-bold text-on-surface">Total Due</span>
+              <span className="text-4xl md:text-5xl font-bold text-primary">฿{formatPrice(totalPrice)}</span>
             </div>
           </div>
 
           {/* Trust Badges */}
-          <div className="flex justify-center gap-md py-sm">
-            <div className="flex items-center gap-xs text-on-surface-variant">
+          <div className="flex justify-center gap-6 py-3">
+            <div className="flex items-center gap-1 text-on-surface-variant">
               <span className="material-symbols-outlined text-[20px]">lock</span>
-              <span className="font-label-md text-label-md">Secure Payment</span>
+              <span className="text-sm font-semibold">Secure Payment</span>
             </div>
-            <div className="flex items-center gap-xs text-on-surface-variant">
+            <div className="flex items-center gap-1 text-on-surface-variant">
               <span className="material-symbols-outlined text-[20px]">verified</span>
-              <span className="font-label-md text-label-md">Money-Back Guarantee</span>
+              <span className="text-sm font-semibold">Money-Back Guarantee</span>
             </div>
           </div>
         </div>
 
         {/* Right Column: Payment & Confirmation Area */}
-        <div className="md:col-span-7 flex flex-col gap-md relative w-full h-[500px]">
+        <div className="md:col-span-7 flex flex-col gap-6 relative w-full h-[500px]">
           {/* State 1: Payment Form */}
           <div
-            className={`absolute inset-0 bg-surface-container-lowest rounded-xl shadow-md p-md md:p-lg flex flex-col gap-md w-full transition-all duration-500 transform ${
+            className={`absolute inset-0 bg-surface-container-lowest rounded-xl shadow-md p-6 md:p-10 flex flex-col gap-6 w-full transition-all duration-500 transform ${
               isSuccess ? 'scale-95 opacity-0 pointer-events-none' : 'scale-100 opacity-100'
             }`}
           >
-            <div className="flex justify-between items-center mb-sm">
-              <h2 className="font-headline-md text-headline-md text-on-surface">Payment Method</h2>
-              <div className="flex gap-sm">
+            <div className="flex justify-between items-center mb-3">
+              <h2 className="text-2xl font-bold text-on-surface">Payment Method</h2>
+              <div className="flex gap-3">
                 <button
                   onClick={() => setPaymentMethod('card')}
-                  className={`px-sm py-xs rounded-full font-label-md text-label-md flex items-center gap-xs transition-colors ${
+                  className={`px-3 py-1 rounded-full text-sm font-semibold flex items-center gap-1 transition-colors ${
                     paymentMethod === 'card'
                       ? 'bg-primary-container text-on-primary-container'
                       : 'bg-surface-container text-on-surface-variant hover:bg-surface-variant'
@@ -127,7 +127,7 @@ function CheckoutForm() {
                 </button>
                 <button
                   onClick={() => setPaymentMethod('qr')}
-                  className={`px-sm py-xs rounded-full font-label-md text-label-md flex items-center gap-xs transition-colors ${
+                  className={`px-3 py-1 rounded-full text-sm font-semibold flex items-center gap-1 transition-colors ${
                     paymentMethod === 'qr'
                       ? 'bg-primary-container text-on-primary-container'
                       : 'bg-surface-container text-on-surface-variant hover:bg-surface-variant'
@@ -139,25 +139,25 @@ function CheckoutForm() {
             </div>
 
             {paymentMethod === 'card' ? (
-              <form className="flex flex-col gap-gutter h-full" onSubmit={handlePaymentSubmit}>
-                <div className="flex flex-col gap-xs">
-                  <label className="font-label-md text-label-md text-on-surface-variant">Name on Card</label>
+              <form className="flex flex-col gap-4 h-full" onSubmit={handlePaymentSubmit}>
+                <div className="flex flex-col gap-1">
+                  <label className="text-sm font-semibold text-on-surface-variant">Name on Card</label>
                   <input
                     type="text"
                     required
                     placeholder="John Doe"
-                    className="w-full px-sm py-sm rounded-lg border border-surface-variant bg-surface-bright focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow font-body-md text-body-md text-on-surface shadow-sm focus:shadow-md"
+                    className="w-full px-3 py-3 rounded-lg border border-surface-variant bg-surface-bright focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow text-base text-on-surface shadow-sm focus:shadow-md"
                   />
                 </div>
 
-                <div className="flex flex-col gap-xs">
-                  <label className="font-label-md text-label-md text-on-surface-variant">Card Number</label>
+                <div className="flex flex-col gap-1">
+                  <label className="text-sm font-semibold text-on-surface-variant">Card Number</label>
                   <div className="relative">
                     <input
                       type="text"
                       required
                       placeholder="0000 0000 0000 0000"
-                      className="w-full pl-sm pr-10 py-sm rounded-lg border border-surface-variant bg-surface-bright focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow font-body-md text-body-md text-on-surface shadow-sm focus:shadow-md"
+                      className="w-full pl-3 pr-10 py-3 rounded-lg border border-surface-variant bg-surface-bright focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow text-base text-on-surface shadow-sm focus:shadow-md"
                     />
                     <span className="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant">
                       credit_card
@@ -165,32 +165,32 @@ function CheckoutForm() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-gutter">
-                  <div className="flex flex-col gap-xs">
-                    <label className="font-label-md text-label-md text-on-surface-variant">Expiry Date</label>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="flex flex-col gap-1">
+                    <label className="text-sm font-semibold text-on-surface-variant">Expiry Date</label>
                     <input
                       type="text"
                       required
                       placeholder="MM/YY"
-                      className="w-full px-sm py-sm rounded-lg border border-surface-variant bg-surface-bright focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow font-body-md text-body-md text-on-surface shadow-sm focus:shadow-md"
+                      className="w-full px-3 py-3 rounded-lg border border-surface-variant bg-surface-bright focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow text-base text-on-surface shadow-sm focus:shadow-md"
                     />
                   </div>
-                  <div className="flex flex-col gap-xs">
-                    <label className="font-label-md text-label-md text-on-surface-variant">CVC</label>
+                  <div className="flex flex-col gap-1">
+                    <label className="text-sm font-semibold text-on-surface-variant">CVC</label>
                     <input
                       type="text"
                       required
                       placeholder="123"
-                      className="w-full px-sm py-sm rounded-lg border border-surface-variant bg-surface-bright focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow font-body-md text-body-md text-on-surface shadow-sm focus:shadow-md"
+                      className="w-full px-3 py-3 rounded-lg border border-surface-variant bg-surface-bright focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-shadow text-base text-on-surface shadow-sm focus:shadow-md"
                     />
                   </div>
                 </div>
 
-                <div className="pt-sm mt-auto">
+                <div className="pt-3 mt-auto">
                   <button
                     type="submit"
                     disabled={isProcessing}
-                    className="w-full bg-primary-container text-on-primary-container rounded-lg py-sm px-md font-label-md text-label-md flex justify-center items-center gap-xs hover:opacity-90 transition-opacity relative overflow-hidden"
+                    className="w-full bg-primary-container text-on-primary-container rounded-lg py-3 px-6 text-sm font-semibold flex justify-center items-center gap-1 hover:opacity-90 transition-opacity relative overflow-hidden"
                   >
                     <span className={`${isProcessing ? 'opacity-0' : 'opacity-100'} transition-opacity`}>
                       Pay ฿{formatPrice(totalPrice)}
@@ -204,20 +204,20 @@ function CheckoutForm() {
                 </div>
               </form>
             ) : (
-              <div className="flex flex-col items-center justify-center h-full gap-md">
-                <div className="p-sm bg-white rounded-xl shadow-sm border border-surface-variant">
+              <div className="flex flex-col items-center justify-center h-full gap-6">
+                <div className="p-3 bg-white rounded-xl shadow-sm border border-surface-variant">
                   {/* Mock QR Code generated with CSS for demonstration */}
                   <div className="w-48 h-48 bg-[url('https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg')] bg-contain bg-no-repeat bg-center opacity-80"></div>
                 </div>
                 <div className="text-center">
-                  <p className="font-body-md text-body-md text-on-surface-variant mb-xs">Scan with your mobile banking app</p>
-                  <p className="font-label-md text-label-md text-primary">Amount Due: ฿{formatPrice(totalPrice)}</p>
+                  <p className="text-base text-on-surface-variant mb-1">Scan with your mobile banking app</p>
+                  <p className="text-sm font-semibold text-primary">Amount Due: ฿{formatPrice(totalPrice)}</p>
                 </div>
                 <div className="mt-auto w-full">
                   <button
                     onClick={() => handlePaymentSubmit()}
                     disabled={isProcessing}
-                    className="w-full bg-primary-container text-on-primary-container rounded-lg py-sm px-md font-label-md text-label-md flex justify-center items-center gap-xs hover:opacity-90 transition-opacity relative overflow-hidden"
+                    className="w-full bg-primary-container text-on-primary-container rounded-lg py-3 px-6 text-sm font-semibold flex justify-center items-center gap-1 hover:opacity-90 transition-opacity relative overflow-hidden"
                   >
                     <span className={`${isProcessing ? 'opacity-0' : 'opacity-100'} transition-opacity`}>
                       Simulate Successful Scan
@@ -235,25 +235,25 @@ function CheckoutForm() {
 
           {/* State 2: Success Confirmation */}
           <div
-            className={`absolute inset-0 bg-surface-container-lowest rounded-xl shadow-md p-md md:p-lg flex flex-col items-center justify-center text-center gap-md w-full transition-all duration-500 transform ${
+            className={`absolute inset-0 bg-surface-container-lowest rounded-xl shadow-md p-6 md:p-10 flex flex-col items-center justify-center text-center gap-6 w-full transition-all duration-500 transform ${
               isSuccess ? 'scale-100 opacity-100' : 'scale-95 opacity-0 pointer-events-none'
             }`}
           >
-            <div className="w-24 h-24 rounded-full bg-primary-container flex items-center justify-center mb-sm text-on-primary-container">
+            <div className="w-24 h-24 rounded-full bg-primary-container flex items-center justify-center mb-3 text-on-primary-container">
               <span className="material-symbols-outlined text-[48px]">check_circle</span>
             </div>
             <h2 className="font-headline-lg text-headline-lg text-on-surface">Payment Successful!</h2>
-            <p className="font-body-lg text-body-lg text-on-surface-variant max-w-[24rem]">
+            <p className="text-lg text-on-surface-variant max-w-[24rem]">
               Your subscription has been renewed. A receipt has been sent to your email.
             </p>
 
-            <div className="bg-surface-container rounded-lg p-sm w-full max-w-[24rem] flex justify-between items-center mt-sm">
-              <span className="font-body-md text-body-md text-on-surface-variant">Reference ID:</span>
-              <span className="font-label-md text-label-md text-on-surface">#QO-88392-A</span>
+            <div className="bg-surface-container rounded-lg p-3 w-full max-w-[24rem] flex justify-between items-center mt-3">
+              <span className="text-base text-on-surface-variant">Reference ID:</span>
+              <span className="text-sm font-semibold text-on-surface">#QO-88392-A</span>
             </div>
 
             <Link href="/dashboard/store/subscription">
-              <button className="mt-md px-lg py-sm bg-surface-container-highest text-on-surface border border-outline font-label-md text-label-md rounded-lg hover:bg-surface-variant transition-colors shadow-sm hover:shadow-md">
+              <button className="mt-6 px-10 py-3 bg-surface-container-highest text-on-surface border border-outline text-sm font-semibold rounded-lg hover:bg-surface-variant transition-colors shadow-sm hover:shadow-md">
                 Return to Dashboard
               </button>
             </Link>
