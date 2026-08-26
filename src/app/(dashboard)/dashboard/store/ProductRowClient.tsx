@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Users, Clock, BadgeCheck, ImageIcon, X, Edit, Save, Trash2 } from "lucide-react";
+import { Users, Clock, ImageIcon, X, Edit, Save, Trash2 } from "lucide-react";
 import { updateProductDetails, deleteProduct } from "@/actions/store.actions";
 
 export default function ProductRowClient({ item, actionButton }: { item: any, actionButton: React.ReactNode }) {
@@ -76,15 +76,11 @@ export default function ProductRowClient({ item, actionButton }: { item: any, ac
           <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border ${
             item.status === "AVAILABLE" ? "bg-slate-50 text-slate-600 border-slate-200" :
             item.status === "SOLD" ? "bg-amber-50 text-amber-700 border-amber-200" :
-            item.status === "SETTLED" ? "bg-emerald-50 text-emerald-700 border-emerald-200" : 
             "bg-gray-50 text-gray-600 border-gray-200"
           }`}>
             {item.status === "AVAILABLE" && <span className="w-1.5 h-1.5 rounded-full bg-slate-400"></span>}
             {item.status === "SOLD" && <Clock size={12} />}
-            {item.status === "SETTLED" && <BadgeCheck size={12} />}
-            
-            {item.status === "SETTLED" ? "Settled" : 
-             item.status === "SOLD" ? "Pending" : 
+            {item.status === "SOLD" ? "Pending" : 
              "Available"}
           </span>
         </td>
