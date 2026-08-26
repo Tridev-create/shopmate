@@ -35,4 +35,4 @@ function walkDir(dir) {
   }
 }
 
-walkDir('./src/app/(dashboard)/dashboard/store/subscription');
+fixFile('./src/app/(dashboard)/dashboard/store/page.tsx');
