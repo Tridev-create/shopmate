@@ -11,7 +11,6 @@ import {
   Users,
   Eye
 } from "lucide-react";
-import ProductRowClient from "./ProductRowClient";
 import ShareStoreButton from "./ShareStoreButton";
 
 export default async function StoreDashboard() {
@@ -31,258 +30,299 @@ export default async function StoreDashboard() {
   const totalRevenue = soldProducts.reduce((acc, p) => acc + p.price, 0);
   const totalStoreProfit = soldProducts.reduce((acc, p) => acc + p.storeProfit, 0);
 
+  // For 'Outstanding Payments', calculating the amount of products with SOLD status (pending settlement)
+  const pendingPayoutProducts = store.products.filter((p) => p.status === "SOLD");
+  const totalPendingPayout = pendingPayoutProducts.reduce((acc, p) => acc + p.price - p.storeProfit, 0);
+
+  const activeProductsCount = store.products.filter((p) => p.status === "AVAILABLE").length;
+  const consignorsCount = store.products.reduce((acc, p) => acc.add(p.consignorId), new Set()).size;
+
   return (
-    <div className="max-w-6xl mx-auto p-4 md:p-8 min-h-screen">
-
-      {/* Header Section */}
-      <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-800 flex items-center gap-2">
-            Hi, Welcome back <span className="text-xl">👋</span>
-          </h1>
-          <p className="text-slate-500 mt-1 text-sm">
-            {store.owner?.name ? `ร้านค้าของ ${store.owner.name}` : store.name} Dashboard - Manage your consigned items and revenue
-          </p>
+    <div className="bg-surface text-on-surface flex min-h-screen">
+      {/* SideNavBar (Store Owner version) */}
+      <nav className="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container shadow-sm border-r border-outline-variant z-50">
+        <div className="p-md border-b border-outline-variant flex items-center gap-sm">
+          <img alt="Store Owner Profile" className="w-12 h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKGXb2nP__US_KCDWRl9zYZsjyRsK8xvxDa2iygySXdzZ3p-kpwOI5h9qeuX3e69fHTpi_4navVzyUqxzxTq1xMrw3ge69xW2zjseK_mzW-Qidyg1kzlYd6_2i4wBDtS9I5N0q_axY5DlVHeigtNIQlEWjDED5shn3jxJgHTlQWEEW7nLzsPhKfHWABZrw8stsr_oB8zOW9TQqZCKmg7N63wJ1TyKG0v0XV0P68RVFR3dAM8nfkKZj" />
+          <div>
+            <h2 className="text-headline-md font-headline-md text-primary truncate">{store.owner?.name || "Store Manager"}</h2>
+            <p className="text-label-md font-label-md text-on-surface-variant">Active Session</p>
+          </div>
         </div>
-
-        {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-3">
-          <ShareStoreButton storeSlug={store.slug} />
-          <Link
-            href="/dashboard/store/add"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0052FF] hover:bg-[#0040cc] text-white text-sm font-medium rounded-xl transition-colors shadow-sm"
-          >
-            <Plus size={18} strokeWidth={2.5} />
-            Upload Product
+        <div className="flex-1 overflow-y-auto py-md px-base flex flex-col gap-xs">
+          <Link href="/dashboard/store" className="flex items-center gap-sm px-sm py-sm rounded-lg bg-primary-container text-on-primary-container font-bold translate-x-1 transition-transform group">
+            <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>dashboard</span>
+            <span className="text-label-md font-label-md">Dashboard</span>
           </Link>
+          <Link href="/dashboard/store/add" className="flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:bg-surface-variant transition-transform group hover:translate-x-1">
+            {/* <span className="material-symbols-outlined">inventory_2</span> */}
+            <span className="text-label-md font-label-md">Products</span>
+          </Link>
+          <a className="flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:bg-surface-variant transition-transform group hover:translate-x-1" href="#">
+            {/* <span className="material-symbols-outlined">handshake</span> */}
+            <span className="text-label-md font-label-md">Consignors</span>
+          </a>
+          <a className="flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:bg-surface-variant transition-transform group hover:translate-x-1" href="#">
+            {/* <span className="material-symbols-outlined">receipt_long</span> */}
+            <span className="text-label-md font-label-md">Orders</span>
+          </a>
+          <a className="flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:bg-surface-variant transition-transform group hover:translate-x-1" href="#">
+            {/* <span className="material-symbols-outlined">trending_up</span> */}
+            <span className="text-label-md font-label-md">Sales</span>
+          </a>
+          <a className="flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:bg-surface-variant transition-transform group hover:translate-x-1" href="#">
+            {/* <span className="material-symbols-outlined">assessment</span> */}
+            <span className="text-label-md font-label-md">Reports</span>
+          </a>
+          <a className="flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:bg-surface-variant transition-transform group hover:translate-x-1" href="#">
+            {/* <span className="material-symbols-outlined">card_membership</span> */}
+            <span className="text-label-md font-label-md">Subscription</span>
+          </a>
+          <a className="flex items-center gap-sm px-sm py-sm rounded-lg text-on-surface-variant hover:bg-surface-variant/50 hover:bg-surface-variant transition-transform group hover:translate-x-1 mt-auto" href="#">
+            <span className="material-symbols-outlined">settings</span>
+            <span className="text-label-md font-label-md">Settings</span>
+          </a>
         </div>
-      </div>
-
-      {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-
-        {/* Card 1: Total Revenue (Blue) */}
-        <div className="bg-gradient-to-br from-[#E8F0FF] to-[#F5F8FF] rounded-2xl p-5 shadow-sm border border-blue-50 relative overflow-hidden flex flex-col justify-between h-36">
-          <div className="flex justify-between items-start">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-400 to-blue-300 shadow-inner flex items-center justify-center text-white">
-              <CircleDollarSign size={20} />
-            </div>
-            <div className="text-xs font-semibold text-blue-600 bg-white/60 px-2 py-1 rounded-md flex items-center gap-1">
-              <span className="text-[10px]">↗</span> +12.5%
-            </div>
-          </div>
-          <div className="mt-4 flex justify-between items-end">
-            <div>
-              <p className="text-slate-500 text-sm font-medium mb-1">Total Revenue</p>
-              <p className="text-2xl font-bold text-slate-800">฿{totalRevenue.toLocaleString()}</p>
-            </div>
-            {/* Sparkline Mock */}
-            <svg width="60" height="30" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
-              <path d="M0 25L10 15L20 20L30 5L40 10L50 0L60 15" stroke="#0052FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-        </div>
-
-        {/* Card 2: Store Profit (Purple) */}
-        <div className="bg-gradient-to-br from-[#F5EEFF] to-[#FAF5FF] rounded-2xl p-5 shadow-sm border border-purple-50 relative overflow-hidden flex flex-col justify-between h-36">
-          <div className="flex justify-between items-start">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-500 to-purple-400 shadow-inner flex items-center justify-center text-white">
-              <Wallet size={20} />
-            </div>
-            <div className="text-xs font-semibold text-purple-600 bg-white/60 px-2 py-1 rounded-md flex items-center gap-1">
-              <span className="text-[10px]">↗</span> +8.2%
-            </div>
-          </div>
-          <div className="mt-4 flex justify-between items-end">
-            <div>
-              <p className="text-slate-500 text-sm font-medium mb-1">Net Profit</p>
-              <p className="text-2xl font-bold text-slate-800">฿{totalStoreProfit.toLocaleString()}</p>
-            </div>
-            <svg width="60" height="30" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
-              <path d="M0 15L15 25L30 5L45 20L60 0" stroke="#9333EA" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-        </div>
-
-        {/* Card 3: Sold Items (Yellow) */}
-        <div className="bg-gradient-to-br from-[#FFF8E6] to-[#FFFCF5] rounded-2xl p-5 shadow-sm border border-amber-50 relative overflow-hidden flex flex-col justify-between h-36">
-          <div className="flex justify-between items-start">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-400 to-amber-300 shadow-inner flex items-center justify-center text-white">
-              <Users size={20} />
-            </div>
-            <div className="text-xs font-semibold text-amber-600 bg-white/60 px-2 py-1 rounded-md flex items-center gap-1">
-              <span className="text-[10px]">↗</span> +3.1%
-            </div>
-          </div>
-          <div className="mt-4 flex justify-between items-end">
-            <div>
-              <p className="text-slate-500 text-sm font-medium mb-1">Sold Items</p>
-              <p className="text-2xl font-bold text-slate-800">{store.products.filter((p) => p.status === "SOLD" || p.status === "SETTLED").length}</p>
-            </div>
-            <svg width="60" height="30" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
-              <path d="M0 10L10 20L25 15L40 25L60 5" stroke="#D97706" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-        </div>
-
-        {/* Card 4: Total Products (Red/Pink) */}
-        <div className="bg-gradient-to-br from-[#FFEBE6] to-[#FFF5F2] rounded-2xl p-5 shadow-sm border border-rose-50 relative overflow-hidden flex flex-col justify-between h-36">
-          <div className="flex justify-between items-start">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-rose-500 to-rose-400 shadow-inner flex items-center justify-center text-white">
-              <PackageSearch size={20} />
-            </div>
-            <div className="text-xs font-semibold text-rose-600 bg-white/60 px-2 py-1 rounded-md flex items-center gap-1">
-              <span className="text-[10px]">↗</span> +5.4%
-            </div>
-          </div>
-          <div className="mt-4 flex justify-between items-end">
-            <div>
-              <p className="text-slate-500 text-sm font-medium mb-1">Total Products</p>
-              <p className="text-2xl font-bold text-slate-800">{store.products.length}</p>
-            </div>
-            <svg width="60" height="30" viewBox="0 0 60 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-80">
-              <path d="M0 20L15 5L30 15L45 0L60 10" stroke="#E11D48" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Charts Section (Mock UI) */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-
-        {/* Pie Chart Mock */}
-        <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
-          <h3 className="font-semibold text-slate-800 mb-6">Sales by Category</h3>
-          <div className="flex-1 flex items-center justify-center relative min-h-[200px]">
-            {/* SVG Pie Chart Mock */}
-            <svg width="180" height="180" viewBox="0 0 100 100" className="transform -rotate-90">
-              <circle cx="50" cy="50" r="40" fill="none" stroke="#0052FF" strokeWidth="20" strokeDasharray="100 151" strokeDashoffset="0"></circle>
-              <circle cx="50" cy="50" r="40" fill="none" stroke="#F59E0B" strokeWidth="20" strokeDasharray="60 191" strokeDashoffset="-100"></circle>
-              <circle cx="50" cy="50" r="40" fill="none" stroke="#9333EA" strokeWidth="20" strokeDasharray="40 211" strokeDashoffset="-160"></circle>
-              <circle cx="50" cy="50" r="40" fill="none" stroke="#E11D48" strokeWidth="20" strokeDasharray="25 226" strokeDashoffset="-200"></circle>
-            </svg>
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-lg font-bold text-slate-700">100%</span>
-            </div>
-          </div>
-          <div className="flex justify-center gap-4 mt-6 text-xs text-slate-500">
-            <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-[#0052FF]"></div>Clothing</div>
-            <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-[#F59E0B]"></div>Accessories</div>
-            <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-[#9333EA]"></div>Shoes</div>
-          </div>
-        </div>
-
-        {/* Bar Chart Mock */}
-        <div className="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col">
-          <div className="flex justify-between items-center mb-6">
-            <div>
-              <h3 className="font-semibold text-slate-800">Revenue Overview</h3>
-              <p className="text-xs text-slate-500 mt-1">(+43%) than last year</p>
-            </div>
-            <div className="flex gap-4 text-xs text-slate-500">
-              <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-[#0052FF]"></div>Store Share</div>
-              <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-[#93C5FD]"></div>Consignor Payout</div>
-            </div>
-          </div>
-
-          <div className="flex-1 flex items-end gap-2 md:gap-4 lg:gap-6 mt-4 relative h-[200px] border-b border-slate-100 pb-2">
-            {/* Y-Axis labels */}
-            <div className="absolute left-0 top-0 bottom-2 flex flex-col justify-between text-[10px] text-slate-400 pointer-events-none">
-              <span>100k</span>
-              <span>80k</span>
-              <span>60k</span>
-              <span>40k</span>
-              <span>20k</span>
-              <span>0</span>
-            </div>
-
-            {/* Bars */}
-            <div className="w-full flex justify-between items-end pl-8">
-              {[
-                { h1: "40%", h2: "50%", label: "Jan" },
-                { h1: "30%", h2: "65%", label: "Feb" },
-                { h1: "20%", h2: "45%", label: "Mar" },
-                { h1: "35%", h2: "65%", label: "Apr" },
-                { h1: "65%", h2: "35%", label: "May" },
-                { h1: "65%", h2: "35%", label: "Jun" },
-                { h1: "35%", h2: "20%", label: "Jul" },
-                { h1: "20%", h2: "65%", label: "Aug" },
-                { h1: "55%", h2: "25%", label: "Sep" }
-              ].map((month, i) => (
-                <div key={i} className="flex flex-col items-center gap-2 w-[8%] group cursor-pointer">
-                  <div className="flex gap-1 w-full items-end justify-center h-[180px]">
-                    <div className="w-[45%] bg-[#0052FF] rounded-t-sm transition-all group-hover:opacity-80" style={{ height: month.h1 }}></div>
-                    <div className="w-[45%] bg-[#93C5FD] rounded-t-sm transition-all group-hover:opacity-80" style={{ height: month.h2 }}></div>
-                  </div>
-                  <span className="text-[10px] text-slate-500">{month.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+      </nav>
 
       {/* Main Content Area */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
-        {/* Table Header */}
-        <div className="px-6 py-5 border-b border-slate-100 bg-white flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <PackageSearch className="text-indigo-500" size={20} />
-            <h3 className="font-semibold text-slate-800 text-lg">Consigned Products & Status</h3>
+      <main className="flex-1 md:ml-64 p-margin-mobile md:p-margin-desktop bg-surface min-h-screen overflow-x-hidden w-full">
+        {/* Header */}
+        <header className="flex flex-col md:flex-row md:justify-between md:items-end gap-4 mb-xl border-b border-surface-variant pb-md">
+          <div>
+            <h1 className="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-on-surface">Dashboard Overview</h1>
+            <p className="text-body-md font-body-md text-on-surface-variant mt-xs">Welcome back, here's what's happening at {store.name} today.</p>
           </div>
-        </div>
+          <div className="flex flex-wrap gap-sm">
+            <ShareStoreButton storeSlug={store.slug} />
+            <Link href="/dashboard/store/add" className="bg-primary-container text-on-primary-container px-md py-sm rounded-lg text-label-md font-label-md transition-colors shadow-sm hover:opacity-90 flex items-center gap-2">
+              <span className="material-symbols-outlined text-sm">add</span> Add Product
+            </Link>
+          </div>
+        </header>
 
-        {/* Table */}
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="bg-slate-50/50 border-b border-slate-100 text-slate-500 text-sm">
-                <th className="px-6 py-4 font-medium">Product Name</th>
-                <th className="px-6 py-4 font-medium">Consignor</th>
-                <th className="px-6 py-4 font-medium text-right">Selling Price</th>
-                <th className="px-6 py-4 font-medium text-right">Store Share</th>
-                <th className="px-6 py-4 font-medium text-right">Payout Amount</th>
-                <th className="px-6 py-4 font-medium text-center">Status</th>
-                <th className="px-6 py-4 font-medium text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
-              {store.products.map((item) => (
-                <ProductRowClient
-                  key={item.id}
-                  item={item}
-                  actionButton={
-                    item.status === "SOLD" ? (
-                      <form action={markProductAsSettled.bind(null, item.id)}>
-                        <button type="submit" className="bg-slate-900 text-white px-4 py-1.5 rounded-lg text-xs font-medium hover:bg-slate-800 transition-colors shadow-sm">
-                          Confirm Payout
-                        </button>
-                      </form>
-                    ) : null
-                  }
-                />
+        {/* Alerts Section */}
+        {pendingPayoutProducts.length > 0 && (
+          <div className="mb-xl bg-error-container border-l-4 border-error p-md rounded-r-lg shadow-sm flex items-start gap-sm">
+            <span className="material-symbols-outlined text-error mt-xs" style={{ fontVariationSettings: "'FILL' 1" }}>error</span>
+            <div>
+              <h3 className="text-label-md font-label-md text-on-error-container font-bold">Outstanding Payments</h3>
+              <p className="text-body-md font-body-md text-on-error-container mt-xs">You have {pendingPayoutProducts.length} consignor payouts pending review. Totaling ฿{totalPendingPayout.toLocaleString()}.</p>
+            </div>
+            <button className="ml-auto text-error font-bold text-label-md font-label-md hover:underline hidden sm:block">Review Now</button>
+          </div>
+        )}
+
+        {/* Summary Cards Grid */}
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-xl">
+          {/* Total Revenue */}
+          <div className="bg-surface-container-lowest p-md rounded-xl shadow-sm hover:shadow-md transition-shadow border border-surface-variant/50 group">
+            <div className="flex justify-between items-start mb-sm">
+              <p className="text-label-md font-label-md text-on-surface-variant">Total Revenue</p>
+              <div className="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+                {/* <span className="material-symbols-outlined text-sm">payments</span> */}
+              </div>
+            </div>
+            <h3 className="text-display-lg font-display-lg text-on-surface">฿{totalRevenue.toLocaleString()}</h3>
+            <p className="text-label-md font-label-md text-secondary mt-sm flex items-center gap-xs">
+              <span className="material-symbols-outlined text-sm">trending_up</span>
+              +12.5% from last week
+            </p>
+          </div>
+
+          {/* Store Profit */}
+          <div className="bg-surface-container-lowest p-md rounded-xl shadow-sm hover:shadow-md transition-shadow border border-surface-variant/50">
+            <div className="flex justify-between items-start mb-sm">
+              <p className="text-label-md font-label-md text-on-surface-variant">Store Profit</p>
+              <div className="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary">
+                {/* <span className="material-symbols-outlined text-sm">account_balance_wallet</span> */}
+              </div>
+            </div>
+            <h3 className="text-display-lg font-display-lg text-on-surface">฿{totalStoreProfit.toLocaleString()}</h3>
+            <p className="text-label-md font-label-md text-secondary mt-sm flex items-center gap-xs">
+              <span className="material-symbols-outlined text-sm">trending_up</span>
+              +8.2% from last week
+            </p>
+          </div>
+
+          {/* Active Products */}
+          <div className="bg-surface-container-lowest p-md rounded-xl shadow-sm hover:shadow-md transition-shadow border border-surface-variant/50">
+            <div className="flex justify-between items-start mb-sm">
+              <p className="text-label-md font-label-md text-on-surface-variant">Active Products</p>
+              <div className="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+                {/* <span className="material-symbols-outlined text-sm">inventory_2</span> */}
+              </div>
+            </div>
+            <h3 className="text-display-lg font-display-lg text-on-surface">{activeProductsCount}</h3>
+            <p className="text-label-md font-label-md text-on-surface-variant mt-sm">Total products: {store.products.length}</p>
+          </div>
+
+          {/* Consignors */}
+          <div className="bg-surface-container-lowest p-md rounded-xl shadow-sm hover:shadow-md transition-shadow border border-surface-variant/50">
+            <div className="flex justify-between items-start mb-sm">
+              <p className="text-label-md font-label-md text-on-surface-variant">Consignors</p>
+              <div className="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-on-surface-variant">
+                {/* <span className="material-symbols-outlined text-sm">handshake</span> */}
+              </div>
+            </div>
+            <h3 className="text-display-lg font-display-lg text-on-surface">{consignorsCount}</h3>
+            <p className="text-label-md font-label-md text-secondary mt-sm flex items-center gap-xs">
+              <span className="material-symbols-outlined text-sm">person_add</span>
+              +1 new this month
+            </p>
+          </div>
+        </section>
+
+        {/* Charts and Tables Area */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-lg mb-xl">
+          {/* Chart Area */}
+          <section className="lg:col-span-2 bg-surface-container-lowest p-md rounded-xl shadow-sm border border-surface-variant/50">
+            <div className="flex justify-between items-center mb-md border-b border-surface-variant pb-sm">
+              <h2 className="text-headline-md font-headline-md text-on-surface">Sales Performance</h2>
+              <select className="bg-surface border border-outline-variant rounded-md text-label-md font-label-md px-sm py-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary shadow-sm">
+                <option>Last 7 Days</option>
+                <option>Last 30 Days</option>
+                <option>This Year</option>
+              </select>
+            </div>
+            {/* Simulated Chart */}
+            <div className="h-64 w-full relative chart-grid rounded-lg border border-surface-variant flex items-end justify-between px-md pt-xl pb-0 group cursor-crosshair">
+              {/* Y Axis Labels */}
+              <div className="absolute left-2 top-2 bottom-6 flex flex-col justify-between text-xs text-on-surface-variant">
+                <span>$3k</span>
+                <span>$2k</span>
+                <span>$1k</span>
+                <span>$0</span>
+              </div>
+              {/* Chart Bars (Simulated Line) */}
+              <div className="w-1/12 h-[30%] bg-primary-fixed rounded-t-sm hover:bg-primary transition-colors relative group-hover:opacity-50 hover:!opacity-100"><div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 pointer-events-none">$800</div></div>
+              <div className="w-1/12 h-[50%] bg-primary-fixed rounded-t-sm hover:bg-primary transition-colors relative group-hover:opacity-50 hover:!opacity-100"><div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 pointer-events-none">$1,200</div></div>
+              <div className="w-1/12 h-[45%] bg-primary-fixed rounded-t-sm hover:bg-primary transition-colors relative group-hover:opacity-50 hover:!opacity-100"><div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 pointer-events-none">$1,100</div></div>
+              <div className="w-1/12 h-[70%] bg-primary-container rounded-t-sm hover:bg-primary transition-colors relative group-hover:opacity-50 hover:!opacity-100"><div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 pointer-events-none">$2,100</div></div>
+              <div className="w-1/12 h-[60%] bg-primary-fixed rounded-t-sm hover:bg-primary transition-colors relative group-hover:opacity-50 hover:!opacity-100"><div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 pointer-events-none">$1,800</div></div>
+              <div className="w-1/12 h-[85%] bg-primary-container rounded-t-sm hover:bg-primary transition-colors relative group-hover:opacity-50 hover:!opacity-100"><div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 pointer-events-none">$2,500</div></div>
+              <div className="w-1/12 h-[100%] bg-primary rounded-t-sm relative group-hover:opacity-50 hover:!opacity-100 shadow-[0_0_15px_rgba(255,140,0,0.5)]"><div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 pointer-events-none">$3,000</div></div>
+            </div>
+            {/* X Axis Labels */}
+            <div className="flex justify-between px-md mt-sm text-label-md font-label-md text-on-surface-variant">
+              <span>Mon</span>
+              <span>Tue</span>
+              <span>Wed</span>
+              <span>Thu</span>
+              <span>Fri</span>
+              <span>Sat</span>
+              <span>Sun</span>
+            </div>
+          </section>
+
+          {/* Best Selling Products */}
+          <section className="bg-surface-container-lowest p-md rounded-xl shadow-sm border border-surface-variant/50 flex flex-col">
+            <div className="flex justify-between items-center mb-md border-b border-surface-variant pb-sm">
+              <h2 className="text-headline-md font-headline-md text-on-surface">Top Products</h2>
+              <button className="text-primary hover:underline text-label-md font-label-md">View All</button>
+            </div>
+            <div className="flex-1 flex flex-col gap-sm">
+              {soldProducts.slice(0, 3).map((p, index) => (
+                <div key={index} className="flex items-center gap-sm p-sm hover:bg-surface-container rounded-lg transition-colors cursor-pointer border border-transparent hover:border-outline-variant group">
+                  <div className="w-12 h-12 rounded object-cover shadow-sm bg-surface-variant flex items-center justify-center text-on-surface-variant">
+                    {p.imageUrl ? (
+                      <img src={p.imageUrl} alt={p.name} className="w-full h-full object-cover rounded" />
+                    ) : (
+                      <span className="material-symbols-outlined">image</span>
+                    )}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h4 className="text-label-md font-label-md text-on-surface truncate group-hover:text-primary transition-colors">{p.name}</h4>
+                    <p className="text-xs text-on-surface-variant truncate">Consignor: {p.consignor?.name}</p>
+                  </div>
+                  <div className="text-right">
+                    <span className="block text-price-display font-price-display text-on-surface">฿{p.price}</span>
+                  </div>
+                </div>
               ))}
-
-              {store.products.length === 0 && (
-                <tr>
-                  <td colSpan={7} className="px-6 py-12 text-center text-slate-500">
-                    No consigned items at the moment.
-                  </td>
-                </tr>
+              {soldProducts.length === 0 && (
+                <div className="text-center py-4 text-on-surface-variant text-sm">No sold products yet.</div>
               )}
-            </tbody>
-          </table>
+            </div>
+          </section>
         </div>
-      </div>
 
-      {/* Floating Preview Button */}
-      <Link
-        href="/dashboard/store/preview"
-        className="fixed bottom-8 right-8 z-50 flex items-center gap-2 px-6 py-4 bg-slate-900 hover:bg-slate-800 text-white font-medium rounded-full shadow-2xl hover:shadow-indigo-500/20 transition-all transform hover:-translate-y-1"
-      >
-        <Eye size={20} />
-        Preview Storefront
-      </Link>
+        {/* Recent Orders / Products Table */}
+        <section className="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-variant/50 overflow-hidden mb-xl">
+          <div className="p-md border-b border-surface-variant flex flex-col sm:flex-row gap-4 sm:justify-between sm:items-center bg-surface-container/30">
+            <h2 className="text-headline-md font-headline-md text-on-surface">Consigned Products & Status</h2>
+            <div className="flex gap-sm">
+              <div className="relative hidden sm:block">
+                <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+                <input className="pl-10 pr-sm py-xs border border-outline-variant rounded-md text-label-md font-label-md focus:border-primary focus:ring-1 focus:ring-primary shadow-sm w-48" placeholder="Search products..." type="text" />
+              </div>
+              <button className="bg-surface border border-outline-variant text-on-surface px-sm py-xs rounded-md text-label-md font-label-md hover:bg-surface-variant transition-colors shadow-sm flex items-center gap-xs">
+                <span className="material-symbols-outlined text-sm">filter_list</span> Filter
+              </button>
+            </div>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse min-w-[800px]">
+              <thead>
+                <tr className="bg-surface-container-low border-b border-surface-variant">
+                  <th className="p-sm text-label-md font-label-md text-on-surface-variant whitespace-nowrap pl-md">Product</th>
+                  <th className="p-sm text-label-md font-label-md text-on-surface-variant whitespace-nowrap">Consignor</th>
+                  <th className="p-sm text-label-md font-label-md text-on-surface-variant whitespace-nowrap text-right">Selling Price</th>
+                  <th className="p-sm text-label-md font-label-md text-on-surface-variant whitespace-nowrap text-right">Store Share</th>
+                  <th className="p-sm text-label-md font-label-md text-on-surface-variant whitespace-nowrap text-right">Payout Amount</th>
+                  <th className="p-sm text-label-md font-label-md text-on-surface-variant whitespace-nowrap text-center">Status</th>
+                  <th className="p-sm text-label-md font-label-md text-on-surface-variant whitespace-nowrap text-right pr-md">Action</th>
+                </tr>
+              </thead>
+              <tbody className="text-body-md font-body-md divide-y divide-surface-variant">
+                {store.products.map((item) => (
+                  <tr key={item.id} className="hover:bg-surface-container-lowest transition-colors group">
+                    <td className="p-sm pl-md font-bold text-primary truncate max-w-[200px]">{item.name}</td>
+                    <td className="p-sm">{item.consignor?.name || "Unknown"}</td>
+                    <td className="p-sm text-right font-price-display text-on-surface">฿{item.price.toLocaleString()}</td>
+                    <td className="p-sm text-right text-on-surface-variant">฿{item.storeProfit.toLocaleString()}</td>
+                    <td className="p-sm text-right font-bold text-primary-container">฿{(item.price - item.storeProfit).toLocaleString()}</td>
+                    <td className="p-sm text-center">
+                      {item.status === "AVAILABLE" && <span className="bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-1 rounded-full text-xs font-bold border border-tertiary/20 inline-flex items-center gap-xs"><span className="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Available</span>}
+                      {item.status === "SOLD" && <span className="bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-1 rounded-full text-xs font-bold border border-secondary/20 inline-flex items-center gap-xs"><span className="w-1.5 h-1.5 rounded-full bg-secondary"></span> Sold (Pending)</span>}
+                      {item.status === "SETTLED" && <span className="bg-surface-container-high text-on-surface px-2 py-1 rounded-full text-xs font-bold border border-outline-variant inline-flex items-center gap-xs"><span className="w-1.5 h-1.5 rounded-full bg-primary"></span> Settled</span>}
+                    </td>
+                    <td className="p-sm text-right pr-md">
+                      {item.status === "SOLD" ? (
+                        <form action={markProductAsSettled.bind(null, item.id)}>
+                          <button type="submit" className="bg-primary text-on-primary px-3 py-1.5 rounded-md text-xs font-medium hover:opacity-90 transition-opacity shadow-sm">
+                            Confirm Payout
+                          </button>
+                        </form>
+                      ) : (
+                        <span className="text-on-surface-variant text-sm">-</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+                {store.products.length === 0 && (
+                  <tr>
+                    <td colSpan={7} className="px-6 py-12 text-center text-on-surface-variant">
+                      No consigned items at the moment.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          <div className="p-sm border-t border-surface-variant text-center bg-surface-container/30">
+            <button className="text-primary font-label-md text-label-md hover:underline">View All Products</button>
+          </div>
+        </section>
+
+        {/* Floating Preview Button */}
+        <Link
+          href="/dashboard/store/preview"
+          className="fixed bottom-8 right-8 z-50 flex items-center gap-2 px-6 py-4 bg-primary-container hover:bg-primary text-on-primary-container hover:text-on-primary font-medium rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1"
+        >
+          <span className="material-symbols-outlined">visibility</span>
+          Preview Storefront
+        </Link>
+      </main>
     </div>
   );
 }
